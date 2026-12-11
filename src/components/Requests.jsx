@@ -14,9 +14,9 @@ import { Card, CardContent } from "@/components/ui/card";
 const MAX_SKILLS = 3;
 
 const glass =
-  "rounded-2xl border-base-content/15 bg-white/60 text-base-content shadow-md dark:bg-white/[0.07]";
+  "rounded-2xl border-base-content/10 bg-base-200 text-base-content shadow-sm";
 
-const primaryBtn = "bg-[#ff7b5c] text-[#1a1033] hover:bg-[#ff7b5c]/90";
+
 
 /* One incoming request */
 const RequestRow = ({ request, row, onReview }) => {
@@ -50,7 +50,7 @@ const RequestRow = ({ request, row, onReview }) => {
       <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
         {/* Who */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
-          <Avatar className="h-12 w-12 shrink-0 ring-2 ring-[#ff7b5c]/60">
+          <Avatar className="h-12 w-12 shrink-0 ring-2 ring-primary/60">
             <AvatarImage
               src={photoUrl}
               alt={fullName}
@@ -101,7 +101,7 @@ const RequestRow = ({ request, row, onReview }) => {
         {/* Actions, or the Merged! moment after accepting */}
         <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
           {row.status === "accepted" ? (
-            <span className="rounded-full bg-[#ff7b5c] px-5 py-2 text-center font-display text-sm font-extrabold text-[#1a1033]">
+            <span className="rounded-full bg-primary px-5 py-2 text-center font-display text-sm font-extrabold text-primary-content">
               Merged!
             </span>
           ) : (
@@ -120,10 +120,7 @@ const RequestRow = ({ request, row, onReview }) => {
                 type="button"
                 disabled={busy || row.status === "rejected"}
                 onClick={() => onReview("accepted", request._id)}
-                className={
-                  "h-10 flex-1 rounded-full px-4 font-bold sm:flex-none " +
-                  primaryBtn
-                }
+                className="h-10 flex-1 rounded-full px-4 font-bold sm:flex-none"
               >
                 <Check className="h-4 w-4" />
                 Accept
@@ -262,7 +259,7 @@ const Requests = () => {
             New requests will show up here. Meanwhile, keep swiping.
           </p>
           <Link
-            to="/"
+            to="/feed"
             className="btn btn-primary btn-sm mt-5 rounded-full px-5"
           >
             Browse developers
