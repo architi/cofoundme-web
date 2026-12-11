@@ -2,27 +2,27 @@ import { useSelector, useDispatch } from "react-redux";
 import defaultAvatar from "../assets/default-avatar.png";
 import { Link, useNavigate } from "react-router-dom";
 import { removeUser } from "@/utils/userSlice";
-import axios  from "axios";
+import axios from "axios";
 import { BASE_URL } from "@/utils/constants";
-
+import logo from "../assets/logo.png";
 
 const NavBar = () => {
   const user = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleLogout = async() =>{
-    try{
-      await axios.post(BASE_URL+"/logout",{},{withCredentials:true})
+  const handleLogout = async () => {
+    try {
+      await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
 
       //clearing the redux store and redirecting user to login page
-      dispatch(removeUser())
-      
-      return navigate("/login")
-    }catch(err){
-      console.log(err)
+      dispatch(removeUser());
+
+      return navigate("/login");
+    } catch (err) {
+      console.log(err);
     }
-  } 
+  };
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-base-100/50">
@@ -30,9 +30,16 @@ const NavBar = () => {
         <div className="flex-1">
           <Link
             to="/"
-            className="font-display text-2xl font-extrabold tracking-tight"
+            className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight"
           >
-            cofoundme<span className="text-primary">.</span>
+            <img
+              src={logo}
+              alt="CoFoundMe logo"
+              className="h-10 w-10 rounded-full object-cover"
+            />
+            <span>
+              cofoundme<span className="text-primary">.</span>
+            </span>
           </Link>
         </div>
 
@@ -80,6 +87,9 @@ const NavBar = () => {
                 </li>
                 <li>
                   <Link to="/requests">Merge Requests</Link>
+                </li>
+                <li>
+                  <Link to="/premium">Premium</Link>
                 </li>
                 <li>
                   <a onClick={handleLogout}>Logout</a>
