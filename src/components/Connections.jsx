@@ -14,9 +14,8 @@ import { Input } from "@/components/ui/input";
 
 const MAX_SKILLS = 4;
 
-// Same glass look as your login card
 const glass =
-  "rounded-2xl border-base-content/15 bg-white/60 text-base-content shadow-md dark:bg-white/[0.07]";
+  "rounded-2xl border-base-content/10 bg-base-200 text-base-content shadow-sm";
 
 /* One connection */
 const ConnectionCard = ({ person }) => {
@@ -197,7 +196,7 @@ const Connections = () => {
           <p className="mt-1.5 text-sm text-base-content/70">
             No connections yet. Send a few requests and the accepted ones will show up here.
           </p>
-          <Link to="/" className="btn btn-primary btn-sm mt-5 rounded-full px-5">
+          <Link to="/feed" className="btn btn-primary btn-sm mt-5 rounded-full px-5">
             Browse developers
           </Link>
         </div>
