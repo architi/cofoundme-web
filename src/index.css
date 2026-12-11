@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,79 +7,38 @@
   themes: false;
 }
 
-/* Light: cream, blush, plum ink */
 @plugin "daisyui/theme" {
   name: "devtinder";
   default: true;
   prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: #fbf3ea;
-  --color-base-200: #f7e7e1;
-  --color-base-300: #e8d5d0;
-  --color-base-content: #2a1457;
+  --color-base-100: #fbf8ee; /* page paper */
+  --color-base-200: #f6f0df; /* cream cards */
+  --color-base-300: #e2d8bc;
+  --color-base-content: #1f2240; /* ink */
 
-  --color-primary: #ff7a59; /* coral: the main action on a screen */
-  --color-primary-content: #1a1033;
-  --color-secondary: #5b2ea6; /* plum */
-  --color-secondary-content: #fbf3ea;
-  --color-accent: #ffd36e; /* butter: matches only */
-  --color-accent-content: #1a1033;
-  --color-neutral: #1a1033;
-  --color-neutral-content: #fbf3ea;
+  --color-primary: #ee7302; /* orange: the one main action per screen */
+  --color-primary-content: #1f2240;
+  --color-secondary: #293379; /* Blue Crate navy */
+  --color-secondary-content: #f6f0df;
+  --color-accent: #e6a300; /* citrus yellow: stickers, chips, bands */
+  --color-accent-content: #1f2240;
+  --color-neutral: #1f2240;
+  --color-neutral-content: #f6f0df;
 
-  --color-info: #5b8fb9;
+  --color-info: #4a63b8;
   --color-info-content: #ffffff;
-  --color-success: #2e7d6b;
+  --color-success: #607829; /* green beans */
   --color-success-content: #ffffff;
-  --color-warning: #e9a23b;
-  --color-warning-content: #1a1033;
-  --color-error: #d64545;
+  --color-warning: #e6a300;
+  --color-warning-content: #1f2240;
+  --color-error: #b81817; /* tomato */
   --color-error-content: #ffffff;
 
   --radius-selector: 1rem;
   --radius-field: 1rem;
-  --radius-box: 1.75rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
-
-/* Dark: deep plum, ivory ink */
-@plugin "daisyui/theme" {
-  name: "devtinder-dark";
-  default: false;
-  prefersdark: true;
-  color-scheme: dark;
-
-  --color-base-100: #1c0e40;
-  --color-base-200: #251250;
-  --color-base-300: #3a2370;
-  --color-base-content: #fbf3ea;
-
-  --color-primary: #ff7a59;
-  --color-primary-content: #1a1033;
-  --color-secondary: #b69cf5;
-  --color-secondary-content: #1a1033;
-  --color-accent: #ffd36e;
-  --color-accent-content: #1a1033;
-  --color-neutral: #140a2e;
-  --color-neutral-content: #fbf3ea;
-
-  --color-info: #7fb0d6;
-  --color-info-content: #1a1033;
-  --color-success: #5fc2a6;
-  --color-success-content: #1a1033;
-  --color-warning: #f0b85a;
-  --color-warning-content: #1a1033;
-  --color-error: #f06b6b;
-  --color-error-content: #1a1033;
-
-  --radius-selector: 1rem;
-  --radius-field: 1rem;
-  --radius-box: 1.75rem;
+  --radius-box: 1.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -90,51 +49,23 @@
 @theme {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
 }
 
-/* One continuous canvas with two soft glows. Follows the active theme. */
+html {
+  scroll-behavior: smooth;
+}
+
 .app-canvas {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: linear-gradient(
-    160deg,
-    var(--color-base-100),
-    var(--color-base-200)
-  );
-}
-.app-canvas::before,
-.app-canvas::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 9999px;
-  filter: blur(90px);
-  pointer-events: none;
-}
-.app-canvas::before {
-  width: 480px;
-  height: 480px;
-  left: -120px;
-  top: -100px;
-  background: color-mix(in oklab, var(--color-secondary) 28%, transparent);
-}
-.app-canvas::after {
-  width: 520px;
-  height: 520px;
-  right: -140px;
-  bottom: -160px;
-  background: color-mix(in oklab, var(--color-primary) 24%, transparent);
+  background: var(--color-base-100);
 }
 
-/*
-  shadcn tokens -> DaisyUI theme.
-  NOTE: we deliberately do NOT map --color-primary, --color-secondary or
-  --color-accent here. DaisyUI already owns those names, so shadcn's
-  bg-primary / bg-secondary / bg-accent automatically use your coral,
-  plum and butter. Also, shadcn's border colour is written inline instead of
-  using a "--border" variable, because DaisyUI uses --border for border WIDTH.
-*/
+@media (max-height: 660px) {
+  .hide-short {
+    display: none !important;
+  }
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
 
@@ -182,11 +113,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/*
-  One :root block. Everything points at the DaisyUI theme, so light/dark
-  switching (via prefersdark) works for shadcn components automatically.
-  The old ".dark { ... }" block is gone: nothing ever adds a "dark" class.
-*/
 :root {
   --radius: 1rem;
 
@@ -225,7 +151,11 @@
   --sidebar-primary-foreground: var(--color-primary-content);
   --sidebar-accent: var(--color-base-300);
   --sidebar-accent-foreground: var(--color-base-content);
-  --sidebar-border: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+  --sidebar-border: color-mix(
+    in oklab,
+    var(--color-base-content) 15%,
+    transparent
+  );
   --sidebar-ring: var(--color-primary);
 }
 
