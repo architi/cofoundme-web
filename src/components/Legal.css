@@ -1,18 +1,23 @@
-
 .legal-page {
-  --cfm-paper: #fbf8ee;
-  --cfm-navy: #293379;
-  --cfm-ink: #1f2240;
-  --cfm-orange: #ee7302;
-  background: var(--cfm-paper);
-  color: var(--cfm-ink);
-  min-height: 60vh;
-  padding: 56px 20px 80px;
+  --paper: #fbf8ee;
+  --cream: #f6f0df;
+  --navy: #293379;
+  --ink: #1f2240;
+  --orange: #ee7302;
+  --yellow: #e6a300;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 48px 20px 80px;
 }
 
 .legal-inner {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
+  background: var(--cream);
+  border: 1px solid rgba(31, 34, 64, 0.1);
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 48px);
+  box-shadow: 0 12px 32px rgba(31, 34, 64, 0.1);
 }
 
 .legal-inner h1,
@@ -20,19 +25,35 @@
   font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--cfm-navy);
+  color: var(--navy);
 }
 
 .legal-inner h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-size: clamp(2rem, 5vw, 2.9rem);
   line-height: 1.05;
-  margin: 0 0 8px;
+  margin: 0 0 14px;
+}
+
+/* the orange marker under the page title */
+.legal-inner h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--orange);
+  margin-top: 14px;
 }
 
 .legal-updated {
-  font-size: 0.9rem;
-  opacity: 0.7;
-  margin: 0 0 36px;
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 8px 0 28px;
 }
 
 .legal-inner h2 {
@@ -51,17 +72,26 @@
   padding-left: 1.25rem;
 }
 
+.legal-inner li::marker {
+  color: var(--orange);
+}
+
 .legal-inner a {
-  color: var(--cfm-navy);
+  color: var(--navy);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--cfm-orange);
+  text-decoration-color: var(--orange);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
+.legal-inner a:hover {
+  color: var(--orange);
+}
+
 .legal-inner a:focus-visible,
 .site-footer a:focus-visible {
-  outline: 3px solid var(--cfm-orange);
+  outline: 3px solid var(--orange);
   outline-offset: 2px;
 }
 
@@ -69,28 +99,33 @@
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .legal-table th,
 .legal-table td {
-  border: 1px solid var(--cfm-navy);
+  border: 1px solid rgba(41, 51, 121, 0.35);
   padding: 10px 12px;
   text-align: left;
   font-size: 1rem;
 }
 
 .legal-table th {
-  background: var(--cfm-navy);
-  color: #f6f0df;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.legal-table tbody tr:nth-child(even) {
+  background: rgba(41, 51, 121, 0.06);
 }
 
 /* Only used if a page still renders the old .site-footer */
 .site-footer {
-  background: var(--cfm-ink);
+  background: var(--ink, #1f2240);
   color: #f6f0df;
   padding: 32px 20px;
 }
-
 .site-footer-inner {
   max-width: 1100px;
   margin: 0 auto;
@@ -100,22 +135,18 @@
   align-items: center;
   justify-content: space-between;
 }
-
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 24px;
 }
-
 .site-footer a {
   color: #f6f0df;
   text-decoration: none;
 }
-
 .site-footer a:hover {
   text-decoration: underline;
 }
-
 .site-footer small {
   opacity: 0.8;
 }
