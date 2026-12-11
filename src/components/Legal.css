@@ -1,0 +1,121 @@
+
+.legal-page {
+  --cfm-paper: #fbf8ee;
+  --cfm-navy: #293379;
+  --cfm-ink: #1f2240;
+  --cfm-orange: #ee7302;
+  background: var(--cfm-paper);
+  color: var(--cfm-ink);
+  min-height: 60vh;
+  padding: 56px 20px 80px;
+}
+
+.legal-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.legal-inner h1,
+.legal-inner h2 {
+  font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cfm-navy);
+}
+
+.legal-inner h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.05;
+  margin: 0 0 8px;
+}
+
+.legal-updated {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin: 0 0 36px;
+}
+
+.legal-inner h2 {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  margin: 36px 0 10px;
+}
+
+.legal-inner p,
+.legal-inner li {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.legal-inner ul {
+  padding-left: 1.25rem;
+}
+
+.legal-inner a {
+  color: var(--cfm-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--cfm-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.legal-inner a:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--cfm-orange);
+  outline-offset: 2px;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.legal-table th,
+.legal-table td {
+  border: 1px solid var(--cfm-navy);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.legal-table th {
+  background: var(--cfm-navy);
+  color: #f6f0df;
+}
+
+/* Only used if a page still renders the old .site-footer */
+.site-footer {
+  background: var(--cfm-ink);
+  color: #f6f0df;
+  padding: 32px 20px;
+}
+
+.site-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.site-footer a {
+  color: #f6f0df;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer small {
+  opacity: 0.8;
+}
