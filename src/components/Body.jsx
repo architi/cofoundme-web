@@ -1,51 +1,53 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
-import axios from "axios";
 import { BASE_URL } from "../utils/constants";
-import {useDispatch} from "react-redux";
 import { addUser } from "../utils/userSlice";
-import {useEffect} from "react";
-import { useSelector } from "react-redux";
+
+// These pages can be opened without logging in
+const PUBLIC_PATHS = [
+  "/about",
+  "/contact",
+  "/terms",
+  "/privacy",
+  "/refund-policy",
+];
 
 const Body = () => {
-  // making sure the user stays logged in using useEffect for it so it runs only once when the component mounts
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const userData = useSelector((store) => store.user);
 
-//so that only once the fetchUser api is called and removes the need to call it again and again when the user navigates to different pages ince logged in 
- const userData  = useSelector((store)=>store.user);
-
-
-  const fetchUser = async()=>{
-    if (userData) return;
-  try {
-
-    const res = await axios.get(BASE_URL + "/profile", {
-      withCredentials: true,
-    });
-    //updating store
-    dispatch(addUser(res.data));
-
-  } catch (err) {
-
-    if(err.status === 401){
-      navigate("/login");
-    }
-    else{
-      console.error(err);
-    }
-
-  }
-
-  }
  
-useEffect(()=>{
-  fetchUser();
-},[])
+  const fetchUser = async () => {
+    if (userData) return;
+    try {
+      const res = await axios.get(BASE_URL + "/profile", {
+        withCredentials: true,
+      });
+      dispatch(addUser(res.data));
+    } catch (err) {
+      const status = err.response?.status ?? err.status;
+      // Only send people to the login page from pages that need an account
+      if (status === 401 && !PUBLIC_PATHS.includes(pathname)) {
+        navigate("/login");
+      } else if (status !== 401) {
+        console.error(err);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
-    <div className="app-canvas min-h-screen flex flex-col">
+    <div className="app-canvas flex min-h-screen flex-col">
       <NavBar />
       <main className="flex flex-1 flex-col">
         <Outlet />
