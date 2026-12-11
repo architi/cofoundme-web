@@ -1,4 +1,4 @@
-# devTinder-web
+# cofoundme-web
 
 - Created a Vite + React Application
 - Remove unneccesary code & create a hello world app
@@ -28,6 +28,16 @@
 - navbar should update when user logs in
 - constants file + component folder
 
+ep17
+- should not be able to access other routes without login
+- if token is not present, redirect user to login page
+- logout feature
+- get the feed & add it in the store
+- build the user card on feed
+- update/edit:Profile feature
+    - should show user profile & edit profile option
+    - live preview 
+-> show pre exiting connections of the user
 
 BODY
      NavBar
