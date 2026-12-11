@@ -7,8 +7,9 @@ import Footer from "./Footer";
 import { BASE_URL } from "../utils/constants";
 import { addUser } from "../utils/userSlice";
 
-// These pages can be opened without logging in
+
 const PUBLIC_PATHS = [
+  "/premium",
   "/about",
   "/contact",
   "/terms",
@@ -22,7 +23,7 @@ const Body = () => {
   const { pathname } = useLocation();
   const userData = useSelector((store) => store.user);
 
- 
+
   const fetchUser = async () => {
     if (userData) return;
     try {
@@ -32,7 +33,7 @@ const Body = () => {
       dispatch(addUser(res.data));
     } catch (err) {
       const status = err.response?.status ?? err.status;
-      // Only send people to the login page from pages that need an account
+     
       if (status === 401 && !PUBLIC_PATHS.includes(pathname)) {
         navigate("/login");
       } else if (status !== 401) {
@@ -43,7 +44,7 @@ const Body = () => {
 
   useEffect(() => {
     fetchUser();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks
   }, []);
 
   return (
