@@ -1,5 +1,19 @@
+import logo from "../assets/logo.png";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import sample_photo from "../assets/sample_photo.jpg";
+
+const Logo = () => (
+  <Link
+    to="/"
+    className="flex items-center gap-2 font-display text-[26px] font-extrabold lowercase leading-none tracking-tight"
+  >
+    <img src={logo} alt="" className="h-10 w-10 rounded-full object-cover" />
+    <span>
+      cofoundme<span className="text-primary">.</span>
+    </span>
+  </Link>
+);
 
 const ROUTES = {
   login: "/login",
@@ -12,8 +26,8 @@ const ROUTES = {
   refunds: "/refund-policy",
 };
 
-
-const FOUNDER_NOTE = "Breaking traditions, no need to attend another anxious networking event. Just find your co-founder here anytime, anywhere, just one swipe away.";
+const FOUNDER_NOTE =
+  "Breaking traditions, no need to attend another anxious networking event. Just find your co-founder here anytime, anywhere, just one swipe away.";
 
 const STEPS = [
   {
@@ -51,15 +65,6 @@ const Arrow = ({ color = "#1f2240" }) => (
   </svg>
 );
 
-const Logo = () => (
-  <Link
-    to="/"
-    className="font-display text-[26px] font-extrabold lowercase leading-none tracking-tight"
-  >
-    cofoundme<span className="text-primary">.</span>
-  </Link>
-);
-
 const Landing = () => {
   const [open, setOpen] = useState(false);
 
@@ -87,7 +92,7 @@ const Landing = () => {
             className="hidden text-[15px] font-medium md:inline"
             to={ROUTES.premium}
           >
-            Premium
+            Pricing
           </Link>
           <Link
             className="hidden text-[15px] font-medium md:inline"
@@ -286,15 +291,19 @@ const Landing = () => {
             </div>
             <div className="absolute h-[78%] w-1/2 translate-x-[18%] translate-y-[4%] rotate-6 rounded-[22px] bg-secondary" />
             <div className="relative w-[56%] -rotate-3 overflow-hidden rounded-[22px] bg-white shadow-[0_18px_40px_rgba(31,34,64,0.25)]">
-              <div className="relative grid aspect-[1/0.9] place-items-center bg-secondary font-display text-6xl font-extrabold text-secondary-content">
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-base-200 px-2 py-0.5 font-sans text-[11px] font-semibold text-base-content">
+              <div className="relative aspect-[1/0.9] overflow-hidden bg-secondary">
+                <img
+                  src={sample_photo} // or an imported asset
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-base-200 px-2 py-0.5 font-sans text-[11px] font-semibold text-base-content">
                   Sample profile
                 </span>
-                P
               </div>
               <div className="px-4 pb-4 pt-3.5">
                 <div className="font-display text-[19px] font-extrabold">
-                  Priya, 27
+                  Anaya, 27
                 </div>
                 <p className="mb-2.5 mt-0.5 text-[13px] leading-snug opacity-70">
                   Building a design-to-code tool. Needs a backend co-founder.
@@ -350,8 +359,9 @@ const Landing = () => {
           <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-6 md:grid-cols-2">
             <div>
               <span className={pill}>Why we built this</span>
-              <h2 className="mt-4 font-display text-[clamp(34px,5vw,54px)] font-extrabold leading-[1.02] tracking-tight">
-                Good ideas shouldn’t die alone.
+              <h2 className="font-display text-4xl font-extrabold">
+                Good ideas shouldn't <span className="text-primary">die</span>{" "}
+                alone.
               </h2>
             </div>
             <div className="rounded-3xl bg-white p-[30px] font-hand text-[26px] leading-[1.3] text-secondary shadow-[0_12px_32px_rgba(31,34,64,0.12)]">
