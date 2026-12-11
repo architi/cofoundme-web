@@ -1,3 +1,14 @@
+import { Link } from "react-router-dom";
+
+const links = [
+  { to: "/about", label: "About us" },
+  { to: "/premium", label: "Pricing" },
+  { to: "/contact", label: "Contact us" },
+  { to: "/terms", label: "Terms and conditions" },
+  { to: "/privacy", label: "Privacy policy" },
+  { to: "/refund-policy", label: "Cancellation and refunds" },
+];
+
 const Footer = () => {
   return (
     <footer className="mx-auto w-full max-w-6xl px-6 py-6">
@@ -9,11 +20,23 @@ const Footer = () => {
           <span className="ml-3">Made for developers who want to connect.</span>
         </p>
 
-        <nav className="flex items-center gap-5">
-          <a className="hover:text-base-content transition-colors">About</a>
-          <a className="hover:text-base-content transition-colors">Privacy</a>
-          <a className="hover:text-base-content transition-colors">Terms</a>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2"
+        >
+          {links.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              className="hover:text-base-content transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
           <a
+            href="https://github.com/architi"
+            target="_blank"
+            rel="noreferrer"
             aria-label="GitHub"
             className="hover:text-base-content transition-colors"
           >
