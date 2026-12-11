@@ -1,14 +1,14 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Provider } from "react-redux";
+import appStore from "./utils/appStore";
+import Home from "./components/Home";
 import Body from "./components/Body";
-import Landing from "./components/Landing";
 import Login from "./components/Login";
 import Profile from "./components/Profile";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";
 import Feed from "./components/Feed";
 import Premium from "./components/Premium";
-import { Provider } from "react-redux";
-import appStore from "./utils/appStore";
 import {
   About,
   Contact,
@@ -22,20 +22,27 @@ function App() {
     <Provider store={appStore}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Body />}>
-            <Route path="/" element={<Feed />} />
-            <Route path="/" element={<Landing />} />
-            <Route path="login" element={<Login />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="connections" element={<Connections />} />
-            <Route path="requests" element={<Requests />} />
-            <Route path="premium" element={<Premium />} />
+          {/* "/" shows the landing page, or sends logged-in users to /feed */}
+          <Route path="/" element={<Home />} />
+
+          {/* Full-screen pages with their own layout (no navbar/footer) */}
+          <Route path="/login" element={<Login />} />
+
+          {/* Everything inside the app shell (navbar + footer) */}
+          <Route element={<Body />}>
+            <Route path="/feed" element={<Feed />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/connections" element={<Connections />} />
+            <Route path="/requests" element={<Requests />} />
+            <Route path="/premium" element={<Premium />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/refund-policy" element={<Refund />} />
           </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </Provider>
