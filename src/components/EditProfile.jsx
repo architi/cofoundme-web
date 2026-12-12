@@ -29,9 +29,9 @@ const ABOUT_MAX = 300;
 const MAX_AGE = 3;
 
 const fieldStyle =
-  "h-[50px] rounded-2xl border-base-content/15 bg-base-100/60 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
+  "h-[50px] rounded-2xl border-base-content/15 bg-base-100  text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
 
-const primaryBtn = "bg-[#ff7b5c] text-[#1a1033] hover:bg-[#ff7b5c]/90";
+
 
 // Turns the user data into the shape the form edits
 const toForm = (u) => ({
@@ -210,7 +210,7 @@ const EditProfile = ({ user }) => {
     <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_380px]">
       {saved && <ProfileToast />}
       <div className="w-full min-w-0">
-        <Card className="gap-0 rounded-[28px] border-base-content/15 bg-white/60 p-0 shadow-2xl dark:bg-white/[0.07]">
+        <Card className="gap-0 rounded-3xl border-base-content/10 bg-base-200 p-0 shadow-lg">
           <CardContent className="space-y-8 p-6 pb-2 sm:p-8 sm:pb-2">
             {/* Heading */}
             <div>
@@ -312,7 +312,7 @@ const EditProfile = ({ user }) => {
                 onChange={(e) => update("about", e.target.value)}
                 placeholder="Tell developers what you are building and who you want to build it with"
                 rows={4}
-                className="min-h-28 rounded-2xl border-base-content/15 bg-base-100/60 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+                className="min-h-28 rounded-2xl border-base-content/15 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
               />
             </Field>
 
@@ -428,7 +428,7 @@ const EditProfile = ({ user }) => {
           </CardContent>
 
           {/* Bottom bar - Reset / Save */}
-          <div className="sticky bottom-0 mt-4 flex flex-wrap items-center justify-end gap-3 rounded-b-[28px] border-t border-base-content/15 bg-base-100/90 px-6 py-4 sm:px-8">
+          <div className="sticky bottom-0 mt-4 flex flex-wrap items-center justify-end gap-3 rounded-b-3xl border-t border-base-content/15 bg-base-200/95 px-6 py-4 sm:px-8">
             <div className="mr-auto text-sm" aria-live="polite">
               {serverError && <span className="text-error">{serverError}</span>}
             </div>
@@ -451,7 +451,9 @@ const EditProfile = ({ user }) => {
               type="button"
               onClick={handleSave}
               disabled={!isDirty || !isValid || saving}
-              className={"h-12 rounded-full px-7 font-extrabold " + primaryBtn}
+              className={
+                "h-12 rounded-full px-7 font-extrabold shadow-[0_3px_0_#a85200]"
+              }
             >
               {saving ? "Saving…" : "Save"}
             </Button>
