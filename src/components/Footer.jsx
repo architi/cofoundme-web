@@ -17,7 +17,7 @@ const Footer = () => {
           <span className="font-display text-lg font-extrabold text-base-content">
             cofoundme<span className="text-primary">.</span>
           </span>
-          <span className="ml-3">Made for developers who want to connect.</span>
+          <span className="ml-3">Find the person who builds with you.</span>
         </p>
 
         <nav
@@ -28,7 +28,7 @@ const Footer = () => {
             <Link
               key={to}
               to={to}
-              className="hover:text-base-content transition-colors"
+              className="transition-colors hover:text-base-content focus-visible:text-base-content focus-visible:underline"
             >
               {label}
             </Link>
@@ -38,7 +38,7 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="hover:text-base-content transition-colors"
+            className="transition-colors hover:text-base-content"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
