@@ -36,9 +36,9 @@ export function About() {
       </p>
       <h2>What you can do here</h2>
       <ul>
-        <li>Build a profile that shows your skills, idea and stage.</li>
-        <li>Search for people and send connection requests.</li>
-        <li>Message people you connect with, with a premium plan.</li>
+        <li>(a) Build a profile that shows your skills, idea and stage.</li>
+        <li>(b) Search for people and send connection requests.</li>
+        <li>(c) Message people you connect with, with a premium plan.</li>
       </ul>
       <h2>Who runs it</h2>
       <p>
@@ -90,9 +90,9 @@ export function Terms() {
 
       <h2>1. Your account</h2>
       <ul>
-        <li>You must be at least 18 years old.</li>
-        <li>Give accurate information and keep your login details private.</li>
-        <li>You are responsible for activity under your account.</li>
+        <li>(a) You must be at least 18 years old.</li>
+        <li>(b) Give accurate information and keep your login details private.</li>
+        <li>(c) You are responsible for activity under your account.</li>
       </ul>
 
       <h2>2. What {SITE.name} provides</h2>
@@ -105,20 +105,20 @@ export function Terms() {
       <h2>3. Plans and payments</h2>
       <ul>
         <li>
-          Platinum includes a {SITE.trialDays}-day free trial, then renews at
+         (a) Platinum includes a {SITE.trialDays}-day free trial, then renews at
           the price shown on the <Link to="/premium">plans page</Link>.
         </li>
-        <li>Diamond is billed at the price shown on the plans page.</li>
-        <li>
+        <li>(b) Diamond is billed at the price shown on the plans page.</li>
+        <li>(c)
           Plans renew automatically each billing period until you cancel. Cancel
           anytime from your account; access continues until the end of the
           period you paid for.
         </li>
-        <li>
+        <li>(d)
           Payments are processed by Razorpay. We do not store your card or UPI
           details.
         </li>
-        <li>
+        <li>(e)
           We will tell you before changing prices. A new price applies from your
           next billing period.
         </li>
@@ -127,9 +127,9 @@ export function Terms() {
       <h2>4. Acceptable use</h2>
       <p>You agree not to:</p>
       <ul>
-        <li>Harass, spam or mislead other users.</li>
-        <li>Post false profiles, illegal content or content you do not own.</li>
-        <li>Scrape the site or interfere with how it works.</li>
+        <li>(a) Harass, spam or mislead other users.</li>
+        <li>(b) Post false profiles, illegal content or content you do not own.</li>
+        <li>(c) Scrape the site or interfere with how it works.</li>
       </ul>
       <p>
         We may suspend or remove accounts that break these rules. If we remove a
@@ -177,14 +177,14 @@ export function Privacy() {
 
       <h2>What we collect</h2>
       <ul>
-        <li>Account details: name, email address, password (stored hashed).</li>
-        <li>Profile content you add: skills, idea, links, photo.</li>
-        <li>Messages and connection requests you send on the platform.</li>
-        <li>
+        <li>(a) Account details: name, email address, password (stored hashed).</li>
+        <li>(b) Profile content you add: skills, idea, links, photo.</li>
+        <li>(c) Messages and connection requests you send on the platform.</li>
+        <li>(d)
           Payment status from Razorpay (paid or not, plan, date). We do not see
           or store your card, UPI or bank details.
         </li>
-        <li>
+        <li>(e)
           Basic usage data such as device type and pages visited, to keep the
           site working.
         </li>
@@ -192,13 +192,13 @@ export function Privacy() {
 
       <h2>Why we use it</h2>
       <ul>
-        <li>To run your account and show your profile to other users.</li>
+        <li>(a) To run your account and show your profile to other users.</li>
         <li>
           To deliver messages and send emails about your account, such as
           sign-up confirmation and receipts.
         </li>
-        <li>To process subscriptions and prevent fraud.</li>
-        <li>To fix bugs and improve the product.</li>
+        <li>(b) To process subscriptions and prevent fraud.</li>
+        <li>(c) To fix bugs and improve the product.</li>
       </ul>
 
       <h2>Who we share it with</h2>
@@ -207,9 +207,9 @@ export function Privacy() {
         run the product:
       </p>
       <ul>
-        <li>Razorpay, to process payments.</li>
-        <li>Amazon Web Services, to send emails.</li>
-        <li>Our hosting and database providers.</li>
+        <li>(a) Razorpay, to process payments.</li>
+        <li>(b) Amazon Web Services, to send emails.</li>
+        <li>(c) Our hosting and database providers.</li>
       </ul>
       <p>We may also share data when the law requires it.</p>
 
