@@ -34,7 +34,7 @@ const UserCard = ({
 
   return (
     <Card
-      className={`mx-auto w-full max-w-sm gap-0 overflow-hidden p-0 shadow-2xl ${
+      className={`mx-auto w-full max-w-sm gap-0 overflow-hidden p-0 shadow-xl ${
         compact ? "h-full" : ""
       }`}
     >
@@ -57,13 +57,13 @@ const UserCard = ({
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-neutral/80 via-neutral/30 to-transparent" />
 
         <div
           className={`absolute inset-x-0 bottom-0 text-white ${compact ? "p-4" : "p-5"}`}
         >
           <h2
-            className={`font-extrabold leading-tight ${compact ? "text-xl" : "text-2xl"}`}
+            className={`font-display font-extrabold leading-tight ${compact ? "text-xl" : "text-2xl"}`}
           >
             {fullName}
             {age != null && `, ${age}`}
