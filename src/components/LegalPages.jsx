@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import "./legal.css";
+import "./Legal.css";
 
 const SITE = {
   name: "CoFoundMe",
