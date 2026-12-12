@@ -9,6 +9,7 @@ import Connections from "./components/Connections";
 import Requests from "./components/Requests";
 import Feed from "./components/Feed";
 import Premium from "./components/Premium";
+import ScrollToTop from "./components/ScrollToTop";
 import {
   About,
   Contact,
@@ -21,6 +22,7 @@ function App() {
   return (
     <Provider store={appStore}>
       <BrowserRouter>
+      <ScrollToTop />
         <Routes>
           {/* "/" shows the landing page, or sends logged-in users to /feed */}
           <Route path="/" element={<Home />} />
