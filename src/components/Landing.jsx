@@ -6,7 +6,7 @@ import sample_photo from "../assets/sample_photo.jpg";
 const Logo = () => (
   <Link
     to="/"
-    className="flex items-center gap-2 font-display text-[26px] font-extrabold lowercase leading-none tracking-tight"
+    className="flex items-center gap-2 font-display text-2xl font-extrabold lowercase leading-none tracking-tight sm:text-[26px]"
   >
     <img src={logo} alt="" className="h-10 w-10 rounded-full object-cover" />
     <span>
@@ -69,11 +69,11 @@ const Landing = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-base-100 font-sans text-[17px] leading-relaxed text-base-content">
+    <div className="min-h-screen overflow-x-clip bg-base-100 font-sans text-[17px] leading-relaxed text-base-content">
       <div className="mx-auto max-w-[1120px] px-6">
         {/* Navbar */}
         <nav
-          className="relative flex items-center gap-7 py-[18px]"
+          className="relative flex items-center gap-3 py-[18px] md:gap-7"
           aria-label="Main"
         >
           <div className="mr-auto">
@@ -111,7 +111,7 @@ const Landing = () => {
             aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="grid size-[42px] place-items-center rounded-xl bg-neutral md:hidden"
+            className="grid size-[42px] shrink-0 place-items-center rounded-xl bg-neutral md:hidden"
           >
             <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
               <path
@@ -126,7 +126,7 @@ const Landing = () => {
             <div className="absolute inset-x-0 top-[70px] z-20 flex flex-col gap-1 rounded-2xl bg-white p-3 shadow-lg md:hidden">
               {[
                 ["#how", "How it works", true],
-                [ROUTES.premium, "Premium"],
+                [ROUTES.premium, "Pricing"],
                 [ROUTES.contact, "Contact"],
                 [ROUTES.login, "Log in"],
               ].map(([to, label, anchor]) =>
@@ -263,13 +263,14 @@ const Landing = () => {
           {/* Hero art */}
           <div
             aria-hidden="true"
-            className="relative grid aspect-[1/0.98] place-items-center overflow-hidden rounded-[32px] bg-accent shadow-[0_12px_32px_rgba(31,34,64,0.12)]"
+            className="relative grid min-h-[430px] place-items-center overflow-hidden rounded-[32px] bg-accent pb-10 pt-24 shadow-[0_12px_32px_rgba(31,34,64,0.12)] sm:aspect-[1/0.98] sm:min-h-0 sm:pb-0 sm:pt-0"
           >
             <div className="absolute -inset-x-[10%] -bottom-[18%] h-[46%] rounded-t-[50%] bg-base-200" />
-            <div className="absolute left-[6%] top-[6%] z-10 font-hand text-[26px] leading-none">
+
+            <div className="absolute left-4 top-4 z-10 font-hand text-xl leading-none sm:left-[6%] sm:top-[6%] sm:text-[26px]">
               swipe · match · build
               <svg
-                className="ml-[26px] mt-0.5 block"
+                className="ml-[26px] mt-0.5 hidden sm:block"
                 width="70"
                 height="40"
                 viewBox="0 0 70 40"
@@ -284,16 +285,19 @@ const Landing = () => {
                 />
               </svg>
             </div>
-            <div className="absolute right-[6%] top-[7%] z-10 grid size-[104px] rotate-[10deg] place-items-center rounded-full bg-primary text-center font-display text-base font-extrabold leading-[1.05] shadow-lg">
+
+            <div className="absolute bottom-4 right-3 z-10 grid size-[76px] rotate-[10deg] place-items-center rounded-full bg-primary text-center font-display text-xs font-extrabold leading-[1.05] shadow-lg sm:bottom-auto sm:right-[6%] sm:top-[7%] sm:size-[104px] sm:text-base">
               free to
               <br />
               join
             </div>
-            <div className="absolute h-[78%] w-1/2 translate-x-[18%] translate-y-[4%] rotate-6 rounded-[22px] bg-secondary" />
-            <div className="relative w-[56%] -rotate-3 overflow-hidden rounded-[22px] bg-white shadow-[0_18px_40px_rgba(31,34,64,0.25)]">
+
+            <div className="absolute h-[70%] w-[46%] translate-x-[22%] translate-y-[10%] rotate-6 rounded-[22px] bg-secondary sm:h-[78%] sm:w-1/2 sm:translate-x-[18%] sm:translate-y-[4%]" />
+
+            <div className="relative w-[64%] -rotate-3 overflow-hidden rounded-[22px] bg-white shadow-[0_18px_40px_rgba(31,34,64,0.25)] sm:w-[56%]">
               <div className="relative aspect-[1/0.9] overflow-hidden bg-secondary">
                 <img
-                  src={sample_photo} // or an imported asset
+                  src={sample_photo}
                   alt=""
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -353,14 +357,14 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Founder note (hidden until you write one) */}
+      {/* Founder note (hidden while FOUNDER_NOTE is empty) */}
       {FOUNDER_NOTE && (
         <section className="py-16 md:py-24">
           <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-6 md:grid-cols-2">
             <div>
               <span className={pill}>Why we built this</span>
-              <h2 className="font-display text-4xl font-extrabold">
-                Good ideas shouldn't <span className="text-primary">die</span>{" "}
+              <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight">
+                Good ideas shouldn’t <span className="text-primary">die</span>{" "}
                 alone.
               </h2>
             </div>
@@ -400,7 +404,7 @@ const Landing = () => {
               [
                 "Product",
                 [
-                  ["Premium", ROUTES.premium],
+                  ["Pricing", ROUTES.premium],
                   ["Join free", ROUTES.signup],
                 ],
               ],
