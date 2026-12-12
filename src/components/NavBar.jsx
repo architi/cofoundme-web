@@ -15,21 +15,21 @@ const NavBar = () => {
     try {
       await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
 
-      //clearing the redux store and redirecting user to login page
+      // clear the redux store and go back to the landing page
       dispatch(removeUser());
 
-      return navigate("/login");
+      return navigate("/");
     } catch (err) {
       console.log(err);
     }
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-base-100/50">
+    <header className="sticky top-0 z-50 border-b border-base-content/10 bg-base-100/85 backdrop-blur-md">
       <div className="navbar mx-auto max-w-6xl px-6">
         <div className="flex-1">
           <Link
-            to="/"
+            to={user ? "/feed" : "/"}
             className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight"
           >
             <img
@@ -43,14 +43,25 @@ const NavBar = () => {
           </Link>
         </div>
 
+        {/* Logged out (for example on the policy pages) */}
+        {!user && (
+          <div className="flex items-center gap-2">
+            <Link to="/login" className="btn btn-ghost btn-sm rounded-full">
+              Log in
+            </Link>
+            <Link
+              to="/login?mode=signup"
+              className="btn btn-primary btn-sm rounded-full shadow-[0_3px_0_#a85200]"
+            >
+              Join free
+            </Link>
+          </div>
+        )}
+
         {user && (
           <div className="flex items-center gap-3">
-            {/* Greeting: left of the avatar, one line, first name in a different color */}
-            <p className="hidden whitespace-nowrap text-sm font-medium text-base-content/80 sm:block">
-              Welcome,{" "}
-              <span className="font-display font-extrabold text-secondary">
-                {user.firstName}
-              </span>
+            <p className="hidden whitespace-nowrap font-hand text-2xl leading-none text-base-content/80 sm:block">
+              Welcome, <span className="text-secondary">{user.firstName}</span>
             </p>
 
             <div className="dropdown dropdown-end">
@@ -74,8 +85,11 @@ const NavBar = () => {
 
               <ul
                 tabIndex={-1}
-                className="menu menu-sm dropdown-content z-20 mt-3 w-52 rounded-box border border-base-content/15 bg-base-100 p-2 shadow-xl"
+                className="menu menu-sm dropdown-content z-20 mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl"
               >
+                <li>
+                  <Link to="/feed">Feed</Link>
+                </li>
                 <li>
                   <Link to="/profile" className="justify-between">
                     Profile
