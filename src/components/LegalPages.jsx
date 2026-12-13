@@ -4,10 +4,10 @@ import "./Legal.css";
 const SITE = {
   name: "CoFoundMe",
   url: "https://cofoundme.in",
-  email: "support@cofoundme.in", 
-  phone: "(+91)-9650594667", 
-  address: "1027/83 Deva Ram Park, Tri nagar,Delhi-110035, India", 
-  owner: "Architi Dadhwal", 
+  email: "support@cofoundme.in",
+  phone: "(+91)-9650594667",
+  address: "1027/83 Deva Ram Park, Tri nagar,Delhi-110035, India",
+  owner: "Architi Dadhwal",
   updated: "December 10, 2026",
   trialDays: 7,
   refundWindowDays: 7,
@@ -16,13 +16,13 @@ const SITE = {
 
 function Page({ title, children }) {
   return (
-    <main className="legal-page">
+    <section className="legal-page">
       <div className="legal-inner">
         <h1>{title}</h1>
         <p className="legal-updated">Last updated: {SITE.updated}</p>
         {children}
       </div>
-    </main>
+    </section>
   );
 }
 
@@ -36,9 +36,9 @@ export function About() {
       </p>
       <h2>What you can do here</h2>
       <ul>
-        <li>(a) Build a profile that shows your skills, idea and stage.</li>
-        <li>(b) Search for people and send connection requests.</li>
-        <li>(c) Message people you connect with, with a premium plan.</li>
+        <li> Build a profile that shows your skills, idea and stage.</li>
+        <li> Search for people and send connection requests.</li>
+        <li> Message people you connect with, with a premium plan.</li>
       </ul>
       <h2>Who runs it</h2>
       <p>
@@ -70,8 +70,8 @@ export function Contact() {
         Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <br />
         Phone: {SITE.phone}
-        <p>Mon-Sat, 10am-6pm IST</p>
       </p>
+      <p>Mon-Sat, 10am-6pm IST</p>
       <p>
         For billing or refund questions, include the email address on your
         account and the date of the payment.
@@ -90,9 +90,11 @@ export function Terms() {
 
       <h2>1. Your account</h2>
       <ul>
-        <li>(a) You must be at least 18 years old.</li>
-        <li>(b) Give accurate information and keep your login details private.</li>
-        <li>(c) You are responsible for activity under your account.</li>
+        <li> You must be at least 18 years old.</li>
+        <li>
+           Give accurate information and keep your login details private.
+        </li>
+        <li>You are responsible for activity under your account.</li>
       </ul>
 
       <h2>2. What {SITE.name} provides</h2>
@@ -105,31 +107,33 @@ export function Terms() {
       <h2>3. Plans and payments</h2>
       <ul>
         <li>
-         (a) Platinum includes a {SITE.trialDays}-day free trial, then renews at
-          the price shown on the <Link to="/premium">plans page</Link>.
+           Platinum includes a {SITE.trialDays}-day free trial, then renews
+          at the price shown on the <Link to="/premium">plans page</Link>.
         </li>
-        <li>(b) Diamond is billed at the price shown on the plans page.</li>
-        <li>(c)
-          Plans renew automatically each billing period until you cancel. Cancel
-          anytime from your account; access continues until the end of the
-          period you paid for.
+        <li>Diamond is billed at the price shown on the plans page.</li>
+        <li>
+          Plans renew automatically each billing period until you cancel.
+          Cancel anytime from your account; access continues until the end of
+          the period you paid for.
         </li>
-        <li>(d)
-          Payments are processed by Razorpay. We do not store your card or UPI
-          details.
+        <li>
+          Payments are processed by Razorpay. We do not store your card or
+          UPI details.
         </li>
-        <li>(e)
-          We will tell you before changing prices. A new price applies from your
-          next billing period.
+        <li>
+          We will tell you before changing prices. A new price applies from
+          your next billing period.
         </li>
       </ul>
 
       <h2>4. Acceptable use</h2>
       <p>You agree not to:</p>
       <ul>
-        <li>(a) Harass, spam or mislead other users.</li>
-        <li>(b) Post false profiles, illegal content or content you do not own.</li>
-        <li>(c) Scrape the site or interfere with how it works.</li>
+        <li> Harass, spam or mislead other users.</li>
+        <li>
+          Post false profiles, illegal content or content you do not own.
+        </li>
+        <li>Scrape the site or interfere with how it works.</li>
       </ul>
       <p>
         We may suspend or remove accounts that break these rules. If we remove a
@@ -177,28 +181,30 @@ export function Privacy() {
 
       <h2>What we collect</h2>
       <ul>
-        <li>(a) Account details: name, email address, password (stored hashed).</li>
-        <li>(b) Profile content you add: skills, idea, links, photo.</li>
-        <li>(c) Messages and connection requests you send on the platform.</li>
-        <li>(d)
-          Payment status from Razorpay (paid or not, plan, date). We do not see
-          or store your card, UPI or bank details.
+        <li>
+        Account details: name, email address, password (stored hashed).
         </li>
-        <li>(e)
-          Basic usage data such as device type and pages visited, to keep the
-          site working.
+        <li>Profile content you add: skills, idea, links, photo.</li>
+        <li>Messages and connection requests you send on the platform.</li>
+        <li>
+          Payment status from Razorpay (paid or not, plan, date). We do not
+          see or store your card, UPI or bank details.
+        </li>
+        <li>
+          Basic usage data such as device type and pages visited, to keep
+          the site working.
         </li>
       </ul>
 
       <h2>Why we use it</h2>
       <ul>
-        <li>(a) To run your account and show your profile to other users.</li>
+        <li> To run your account and show your profile to other users.</li>
         <li>
           To deliver messages and send emails about your account, such as
           sign-up confirmation and receipts.
         </li>
-        <li>(b) To process subscriptions and prevent fraud.</li>
-        <li>(c) To fix bugs and improve the product.</li>
+        <li> To process subscriptions and prevent fraud.</li>
+        <li> To fix bugs and improve the product.</li>
       </ul>
 
       <h2>Who we share it with</h2>
@@ -207,9 +213,9 @@ export function Privacy() {
         run the product:
       </p>
       <ul>
-        <li>(a) Razorpay, to process payments.</li>
-        <li>(b) Amazon Web Services, to send emails.</li>
-        <li>(c) Our hosting and database providers.</li>
+        <li> Razorpay, to process payments.</li>
+        <li> Amazon Web Services, to send emails.</li>
+        <li> Our hosting and database providers.</li>
       </ul>
       <p>We may also share data when the law requires it.</p>
 
