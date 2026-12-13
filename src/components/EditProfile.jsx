@@ -23,17 +23,19 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 import UserCard from "./UserCard";
+import { COMMITMENTS, STAGES } from "@/utils/people";
 
 const MAX_SKILLS = 10;
 const ABOUT_MAX = 300;
 const MAX_AGE = 3;
+const BUILDING_MAX = 200;
+const BRING_MAX = 150;
+const LOCATION_MAX = 60;
 
 const fieldStyle =
   "h-[50px] rounded-2xl border-base-content/15 bg-base-100  text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
 
 
-
-// Turns the user data into the shape the form edits
 const toForm = (u) => ({
   firstName: u?.firstName ?? "",
   lastName: u?.lastName ?? "",
@@ -42,6 +44,14 @@ const toForm = (u) => ({
   photoUrl: u?.photoUrl ?? "",
   skills: u?.skills ?? [],
   age: u?.age != null ? String(u.age) : "",
+  building: u?.building ?? "",
+  stage: u?.stage ?? "",
+  bring: u?.bring ?? "",
+  need: u?.need ?? "",
+  commitment: u?.commitment ?? "",
+  location: u?.location ?? "",
+  githubUrl: u?.githubUrl ?? "",
+  linkedinUrl: u?.linkedinUrl ?? "",
 });
 
 const validate = (f) => {
@@ -69,6 +79,21 @@ const validate = (f) => {
 
   if (f.photoUrl.trim() && !/^https?:\/\//i.test(f.photoUrl.trim()))
     errors.photoUrl = "Photo link must start with http:// or https://";
+
+  if (f.building.length > BUILDING_MAX)
+    errors.building = `This can be at most ${BUILDING_MAX} characters.`;
+  if (f.bring.length > BRING_MAX)
+    errors.bring = `This can be at most ${BRING_MAX} characters.`;
+  if (f.need.length > BRING_MAX)
+    errors.need = `This can be at most ${BRING_MAX} characters.`;
+  if (f.location.length > LOCATION_MAX)
+    errors.location = `Location can be at most ${LOCATION_MAX} characters.`;
+
+  for (const key of ["githubUrl", "linkedinUrl"]) {
+    const value = f[key].trim();
+    if (value && !/^https?:\/\//i.test(value))
+      errors[key] = "Link must start with http:// or https://";
+  }
 
   return errors;
 };
@@ -112,7 +137,7 @@ const EditProfile = ({ user }) => {
   const [saved, setSaved] = useState(false);
   const [serverError, setServerError] = useState("");
 
-  // Keep the form in sync when the user data changes
+  
   useEffect(() => {
     setForm(toForm(user));
   }, [user]);
@@ -169,15 +194,27 @@ const EditProfile = ({ user }) => {
         about: form.about.trim(),
         photoUrl: form.photoUrl.trim(),
         skills: form.skills,
+        building: form.building.trim(),
+        bring: form.bring.trim(),
+        need: form.need.trim(),
+        location: form.location.trim(),
+        githubUrl: form.githubUrl.trim(),
+        linkedinUrl: form.linkedinUrl.trim(),
       };
-      //age as a number to backend rather than a string
+      
       if (form.age !== "") {
         payload.age = Number(form.age);
       }
 
-      // Don't send an empty gender value
+      // Don't send empty choices
       if (form.gender) {
         payload.gender = form.gender;
+      }
+      if (form.stage) {
+        payload.stage = form.stage;
+      }
+      if (form.commitment) {
+        payload.commitment = form.commitment;
       }
 
       const res = await axios.patch(BASE_URL + "/profile/edit", payload, {
@@ -212,7 +249,7 @@ const EditProfile = ({ user }) => {
       <div className="w-full min-w-0">
         <Card className="gap-0 rounded-3xl border-base-content/10 bg-base-200 p-0 shadow-lg">
           <CardContent className="space-y-8 p-6 pb-2 sm:p-8 sm:pb-2">
-            {/* Heading */}
+            
             <div>
               <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-base-content">
                 Edit profile
@@ -224,7 +261,7 @@ const EditProfile = ({ user }) => {
               </p>
             </div>
 
-            {/* Photo */}
+            
             <div className="space-y-3">
               <Label className="font-semibold text-base-content">Photo</Label>
 
@@ -268,7 +305,7 @@ const EditProfile = ({ user }) => {
               )}
             </div>
 
-            {/* Names */}
+            
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
                 label="First name"
@@ -299,7 +336,99 @@ const EditProfile = ({ user }) => {
               </Field>
             </div>
 
-            {/* About */}
+            
+            <Field
+              label="What are you building?"
+              htmlFor="building"
+              error={errors.building}
+              hint={`${form.building.length}/${BUILDING_MAX}`}
+            >
+              <Textarea
+                id="building"
+                value={form.building}
+                onChange={(e) => update("building", e.target.value)}
+                placeholder="One or two lines: what it is and who it’s for"
+                rows={3}
+                className="min-h-24 rounded-2xl border-base-content/15 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+              />
+            </Field>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="Stage" htmlFor="stage">
+                <Select
+                  value={form.stage}
+                  items={STAGES}
+                  onValueChange={(v) => update("stage", v)}
+                >
+                  <SelectTrigger id="stage" className={fieldStyle + " w-full"}>
+                    <SelectValue placeholder="Where is it at?" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STAGES.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+
+              <Field label="Time you can give" htmlFor="commitment">
+                <Select
+                  value={form.commitment}
+                  items={COMMITMENTS}
+                  onValueChange={(v) => update("commitment", v)}
+                >
+                  <SelectTrigger
+                    id="commitment"
+                    className={fieldStyle + " w-full"}
+                  >
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COMMITMENTS.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field
+                label="What you bring"
+                htmlFor="bring"
+                error={errors.bring}
+                hint="For example: backend, design, sales"
+              >
+                <Input
+                  id="bring"
+                  value={form.bring}
+                  onChange={(e) => update("bring", e.target.value)}
+                  maxLength={BRING_MAX}
+                  className={fieldStyle}
+                />
+              </Field>
+
+              <Field
+                label="What you need"
+                htmlFor="need"
+                error={errors.need}
+                hint="The person you’re looking for"
+              >
+                <Input
+                  id="need"
+                  value={form.need}
+                  onChange={(e) => update("need", e.target.value)}
+                  maxLength={BRING_MAX}
+                  className={fieldStyle}
+                />
+              </Field>
+            </div>
+
+            
             <Field
               label="About"
               htmlFor="about"
@@ -317,7 +446,7 @@ const EditProfile = ({ user }) => {
             </Field>
 
             <div className="grid grid-cols-2 gap-5">
-              {/* Age */}
+              
               <Field
                 label="Age"
                 htmlFor="age"
@@ -339,7 +468,6 @@ const EditProfile = ({ user }) => {
                 />
               </Field>
 
-              {/* Gender */}
               <Field label="Gender" htmlFor="gender">
                 <Select
                   value={form.gender}
@@ -357,7 +485,54 @@ const EditProfile = ({ user }) => {
                 </Select>
               </Field>
             </div>
-            {/* Skills */}
+            
+            <Field
+              label="Location"
+              htmlFor="location"
+              error={errors.location}
+              hint="City or country"
+            >
+              <Input
+                id="location"
+                value={form.location}
+                onChange={(e) => update("location", e.target.value)}
+                maxLength={LOCATION_MAX}
+                placeholder="Delhi, India"
+                className={fieldStyle}
+              />
+            </Field>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field
+                label="GitHub"
+                htmlFor="githubUrl"
+                error={errors.githubUrl}
+              >
+                <Input
+                  id="githubUrl"
+                  value={form.githubUrl}
+                  onChange={(e) => update("githubUrl", e.target.value)}
+                  placeholder="https://github.com/you"
+                  className={fieldStyle}
+                />
+              </Field>
+
+              <Field
+                label="LinkedIn"
+                htmlFor="linkedinUrl"
+                error={errors.linkedinUrl}
+              >
+                <Input
+                  id="linkedinUrl"
+                  value={form.linkedinUrl}
+                  onChange={(e) => update("linkedinUrl", e.target.value)}
+                  placeholder="https://linkedin.com/in/you"
+                  className={fieldStyle}
+                />
+              </Field>
+            </div>
+
+            
             <Field
               label="Skills"
               htmlFor="skills"
@@ -427,7 +602,7 @@ const EditProfile = ({ user }) => {
             </Field>
           </CardContent>
 
-          {/* Bottom bar - Reset / Save */}
+          
           <div className="sticky bottom-0 mt-4 flex flex-wrap items-center justify-end gap-3 rounded-b-3xl border-t border-base-content/15 bg-base-200/95 px-6 py-4 sm:px-8">
             <div className="mr-auto text-sm" aria-live="polite">
               {serverError && <span className="text-error">{serverError}</span>}
@@ -461,14 +636,17 @@ const EditProfile = ({ user }) => {
         </Card>
       </div>
 
-      <div className="flex flex-col items-center gap-4 lg:sticky lg:top-8">
-        <h2 className="text-xl font-bold text-base-content">Live Preview</h2>
-
-        <UserCard user={previewUser} showActions={false} />
-
-        <p className="text-center text-sm text-muted-foreground">
-          This is how your profile appears to other developers.
+      <div className="relative self-start overflow-hidden rounded-[32px] bg-accent px-5 pb-8 pt-6 shadow-[0_12px_32px_rgba(31,34,64,0.12)] lg:sticky lg:top-24">
+        <div
+          aria-hidden="true"
+          className="absolute -inset-x-[10%] -bottom-[10%] h-[30%] rounded-t-[50%] bg-base-200"
+        />
+        <p className="relative mb-4 text-center font-hand text-2xl leading-none">
+          this is how others see you
         </p>
+        <div className="relative">
+          <UserCard user={previewUser} showActions={false} />
+        </div>
       </div>
     </div>
   );
