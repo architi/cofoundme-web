@@ -1,13 +1,18 @@
 import { useSelector, useDispatch } from "react-redux";
 import defaultAvatar from "../assets/default-avatar.png";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { removeUser } from "@/utils/userSlice";
+import { removeFeed } from "@/utils/feedSlice";
+import { removeConnections } from "@/utils/connectionsSlice";
+import { addRequests } from "@/utils/requestSlice";
+import { resetCounts } from "@/utils/countsSlice";
 import axios from "axios";
 import { BASE_URL } from "@/utils/constants";
 import logo from "../assets/logo.png";
 
 const NavBar = () => {
   const user = useSelector((state) => state.user);
+  const pending = useSelector((state) => state.counts.requests);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -15,8 +20,11 @@ const NavBar = () => {
     try {
       await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
 
-      // clear the redux store and go back to the landing page
       dispatch(removeUser());
+      dispatch(removeFeed());
+      dispatch(removeConnections());
+      dispatch(addRequests([]));
+      dispatch(resetCounts());
 
       return navigate("/");
     } catch (err) {
@@ -43,7 +51,38 @@ const NavBar = () => {
           </Link>
         </div>
 
-        {/* Logged out (for example on the policy pages) */}
+        {/* Main pages (desktop). On phones the bottom bar does this job. */}
+        {user && (
+          <nav
+            aria-label="Main"
+            className="mr-4 hidden items-center gap-1 md:flex"
+          >
+            {[
+              ["/feed", "Feed"],
+              ["/connections", "Connections"],
+              ["/requests", "Requests"],
+            ].map(([to, label]) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors " +
+                  (isActive
+                    ? "bg-secondary text-secondary-content"
+                    : "text-base-content/75 hover:bg-base-300/60 hover:text-base-content")
+                }
+              >
+                {label}
+                {to === "/requests" && pending > 0 && (
+                  <span className="grid h-[22px] min-w-[22px] place-items-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-content">
+                    {pending}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+
         {!user && (
           <div className="flex items-center gap-2">
             <Link to="/login" className="btn btn-ghost btn-sm rounded-full">
@@ -88,19 +127,10 @@ const NavBar = () => {
                 className="menu menu-sm dropdown-content z-20 mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl"
               >
                 <li>
-                  <Link to="/feed">Feed</Link>
-                </li>
-                <li>
                   <Link to="/profile" className="justify-between">
                     Profile
                     <span className="badge badge-accent badge-sm">New</span>
                   </Link>
-                </li>
-                <li>
-                  <Link to="/connections">Merged</Link>
-                </li>
-                <li>
-                  <Link to="/requests">Merge Requests</Link>
                 </li>
                 <li>
                   <Link to="/premium">Premium</Link>
