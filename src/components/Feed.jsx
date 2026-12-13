@@ -19,12 +19,12 @@ import {
 import UserCard from "./UserCard";
 
 const STACK_SPRING = { type: "spring", stiffness: 380, damping: 32 };
-const SWIPE_DISTANCE = 110; // px you must drag before it counts as a swipe
-const SWIPE_VELOCITY = 500; // or a quick flick faster than this
-const FLING_X = 520; // how far the card flies off screen
-const VISIBLE = 3; // cards drawn in the deck
+const SWIPE_DISTANCE = 110; 
+const SWIPE_VELOCITY = 500; 
+const FLING_X = 520; 
+const VISIBLE = 3; 
 
-/* One card in the deck. Only the top card (index 0) can be dragged. */
+
 const SwipeCard = ({ user, index, total, onDecide }) => {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-160, 160], [-10, 10]);
@@ -109,14 +109,14 @@ const Feed = () => {
 
   const [loadError, setLoadError] = useState(false);
   const [actionError, setActionError] = useState("");
-  const [exhausted, setExhausted] = useState(false); // server has nobody left to show
-  const [dismissed, setDismissed] = useState(false); // user closed the "out of data" dialog
+  const [exhausted, setExhausted] = useState(false); 
+  const [dismissed, setDismissed] = useState(false); 
 
   const loadingMore = useRef(false);
   const initialFetch = useRef(false);
-  const decided = useRef(new Set()); // ids already swiped, so a late response can't bring them back
+  const decided = useRef(new Set()); 
 
-  // Ask the backend for the next batch (hides everyone you've swiped on)
+  
   const fetchPage = async () => {
     const res = await axios.get(BASE_URL + "/user/feed", {
       withCredentials: true,
@@ -145,7 +145,7 @@ const Feed = () => {
     getFeed();
   }, []);
 
-  // Running low on cards? Quietly load the next batch so the deck doesn't run dry early.
+  
   useEffect(() => {
     if (!feed || exhausted || feed.length > VISIBLE || loadingMore.current)
       return;
@@ -166,7 +166,7 @@ const Feed = () => {
     })();
   }, [feed, exhausted]);
 
-  // Saves the swipe in the database. Returns true when the card can leave.
+  
   const decide = async (status, userId) => {
     setActionError("");
     try {
@@ -177,7 +177,7 @@ const Feed = () => {
       );
     } catch (err) {
       const msg = err.response?.data?.message;
-      // Already has a request with this person: nothing left to do, so just drop the card
+      
       if (typeof msg === "string" && /already/i.test(msg)) {
         decided.current.add(userId);
         dispatch(removeUserFromFeed(userId));
@@ -193,7 +193,7 @@ const Feed = () => {
 
   const checkAgain = () => {
     setDismissed(false);
-    setExhausted(false); // the effect above fetches again
+    setExhausted(false); 
   };
 
   if (loadError)
@@ -214,9 +214,17 @@ const Feed = () => {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-4 py-6">
       {visible.length > 0 && (
-        <>
-          {/* The deck: its size is what controls how big the card is */}
-          <div className="relative h-[min(540px,calc(100svh-15rem))] w-[min(320px,calc(100vw-2rem))]">
+        <div className="relative w-full max-w-[420px] overflow-hidden rounded-[32px] bg-accent px-4 pb-9 pt-5 shadow-[0_12px_32px_rgba(31,34,64,0.12)]">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-[10%] -bottom-[12%] h-[34%] rounded-t-[50%] bg-base-200"
+          />
+          <p className="relative mb-4 text-center font-hand text-2xl leading-none">
+            swipe · match · build
+          </p>
+
+          
+          <div className="relative mx-auto h-[max(340px,min(520px,calc(100svh-21rem)))] w-[min(300px,calc(100vw-4rem))]">
             {visible.map((user, index) => (
               <SwipeCard
                 key={user._id}
@@ -228,10 +236,10 @@ const Feed = () => {
             ))}
           </div>
 
-          <p className="mt-10 text-center text-xs text-base-content/60">
+          <p className="relative mt-8 text-center text-xs font-medium text-base-content/70">
             Drag right to connect, left to pass.
           </p>
-        </>
+        </div>
       )}
 
       {visible.length === 0 && !outOfUsers && (
@@ -253,7 +261,7 @@ const Feed = () => {
         </p>
       )}
 
-      {/* when the feed runs out */}
+      
       <Dialog
         open={outOfUsers && !dismissed}
         onOpenChange={(open) => {
