@@ -24,6 +24,12 @@ import { Textarea } from "@/components/ui/textarea";
 
 import UserCard from "./UserCard";
 import { COMMITMENTS, STAGES } from "@/utils/people";
+import {
+  canonicalGithub,
+  canonicalLinkedin,
+  githubUsername,
+  linkedinHandle,
+} from "@/utils/socialLinks";
 
 const MAX_SKILLS = 10;
 const ABOUT_MAX = 300;
@@ -31,11 +37,12 @@ const MAX_AGE = 3;
 const BUILDING_MAX = 200;
 const BRING_MAX = 150;
 const LOCATION_MAX = 60;
+const PROFESSION_MAX = 60;
 
 const fieldStyle =
-  "h-[50px] rounded-2xl border-base-content/15 bg-base-100  text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
+  "h-12 rounded-lg border-base-content/20 bg-base-100  text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
 
-
+// Turns the user data into the shape the form edits
 const toForm = (u) => ({
   firstName: u?.firstName ?? "",
   lastName: u?.lastName ?? "",
@@ -44,6 +51,7 @@ const toForm = (u) => ({
   photoUrl: u?.photoUrl ?? "",
   skills: u?.skills ?? [],
   age: u?.age != null ? String(u.age) : "",
+  profession: u?.profession ?? "",
   building: u?.building ?? "",
   stage: u?.stage ?? "",
   bring: u?.bring ?? "",
@@ -80,6 +88,9 @@ const validate = (f) => {
   if (f.photoUrl.trim() && !/^https?:\/\//i.test(f.photoUrl.trim()))
     errors.photoUrl = "Photo link must start with http:// or https://";
 
+  if (f.profession.length > PROFESSION_MAX)
+    errors.profession = `Position can be at most ${PROFESSION_MAX} characters.`;
+
   if (f.building.length > BUILDING_MAX)
     errors.building = `This can be at most ${BUILDING_MAX} characters.`;
   if (f.bring.length > BRING_MAX)
@@ -89,11 +100,13 @@ const validate = (f) => {
   if (f.location.length > LOCATION_MAX)
     errors.location = `Location can be at most ${LOCATION_MAX} characters.`;
 
-  for (const key of ["githubUrl", "linkedinUrl"]) {
-    const value = f[key].trim();
-    if (value && !/^https?:\/\//i.test(value))
-      errors[key] = "Link must start with http:// or https://";
-  }
+  if (f.githubUrl.trim() && !githubUsername(f.githubUrl))
+    errors.githubUrl =
+      "Use your GitHub profile link, like https://github.com/yourname";
+
+  if (f.linkedinUrl.trim() && !linkedinHandle(f.linkedinUrl))
+    errors.linkedinUrl =
+      "Use your LinkedIn profile link, like https://www.linkedin.com/in/yourname";
 
   return errors;
 };
@@ -137,7 +150,7 @@ const EditProfile = ({ user }) => {
   const [saved, setSaved] = useState(false);
   const [serverError, setServerError] = useState("");
 
-  
+  // Keep the form in sync when the user data changes
   useEffect(() => {
     setForm(toForm(user));
   }, [user]);
@@ -194,14 +207,15 @@ const EditProfile = ({ user }) => {
         about: form.about.trim(),
         photoUrl: form.photoUrl.trim(),
         skills: form.skills,
+        profession: form.profession.trim(),
         building: form.building.trim(),
         bring: form.bring.trim(),
         need: form.need.trim(),
         location: form.location.trim(),
-        githubUrl: form.githubUrl.trim(),
-        linkedinUrl: form.linkedinUrl.trim(),
+        githubUrl: canonicalGithub(form.githubUrl) ?? "",
+        linkedinUrl: canonicalLinkedin(form.linkedinUrl) ?? "",
       };
-      
+      //age as a number to backend rather than a string
       if (form.age !== "") {
         payload.age = Number(form.age);
       }
@@ -249,7 +263,7 @@ const EditProfile = ({ user }) => {
       <div className="w-full min-w-0">
         <Card className="gap-0 rounded-3xl border-base-content/10 bg-base-200 p-0 shadow-lg">
           <CardContent className="space-y-8 p-6 pb-2 sm:p-8 sm:pb-2">
-            
+            {/* Heading */}
             <div>
               <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-base-content">
                 Edit profile
@@ -261,7 +275,7 @@ const EditProfile = ({ user }) => {
               </p>
             </div>
 
-            
+            {/* Photo */}
             <div className="space-y-3">
               <Label className="font-semibold text-base-content">Photo</Label>
 
@@ -305,7 +319,7 @@ const EditProfile = ({ user }) => {
               )}
             </div>
 
-            
+            {/* Names */}
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
                 label="First name"
@@ -336,7 +350,7 @@ const EditProfile = ({ user }) => {
               </Field>
             </div>
 
-            
+            {/* What you're building */}
             <Field
               label="What are you building?"
               htmlFor="building"
@@ -349,7 +363,7 @@ const EditProfile = ({ user }) => {
                 onChange={(e) => update("building", e.target.value)}
                 placeholder="One or two lines: what it is and who it’s for"
                 rows={3}
-                className="min-h-24 rounded-2xl border-base-content/15 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+                className="min-h-24 rounded-lg border-base-content/20 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
               />
             </Field>
 
@@ -416,7 +430,7 @@ const EditProfile = ({ user }) => {
                 label="What you need"
                 htmlFor="need"
                 error={errors.need}
-                hint="The person you’re looking for"
+                hint="Keep it short. It shows on your card"
               >
                 <Input
                   id="need"
@@ -428,7 +442,7 @@ const EditProfile = ({ user }) => {
               </Field>
             </div>
 
-            
+            {/* About */}
             <Field
               label="About"
               htmlFor="about"
@@ -441,12 +455,12 @@ const EditProfile = ({ user }) => {
                 onChange={(e) => update("about", e.target.value)}
                 placeholder="Tell developers what you are building and who you want to build it with"
                 rows={4}
-                className="min-h-28 rounded-2xl border-base-content/15 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+                className="min-h-28 rounded-lg border-base-content/20 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
               />
             </Field>
 
             <div className="grid grid-cols-2 gap-5">
-              
+              {/* Age */}
               <Field
                 label="Age"
                 htmlFor="age"
@@ -468,6 +482,7 @@ const EditProfile = ({ user }) => {
                 />
               </Field>
 
+              {/* Gender */}
               <Field label="Gender" htmlFor="gender">
                 <Select
                   value={form.gender}
@@ -485,28 +500,47 @@ const EditProfile = ({ user }) => {
                 </Select>
               </Field>
             </div>
-            
-            <Field
-              label="Location"
-              htmlFor="location"
-              error={errors.location}
-              hint="City or country"
-            >
-              <Input
-                id="location"
-                value={form.location}
-                onChange={(e) => update("location", e.target.value)}
-                maxLength={LOCATION_MAX}
-                placeholder="Delhi, India"
-                className={fieldStyle}
-              />
-            </Field>
+            {/* Position, location, links */}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field
+                label="Position"
+                htmlFor="profession"
+                error={errors.profession}
+                hint="Your job title. No company needed"
+              >
+                <Input
+                  id="profession"
+                  value={form.profession}
+                  onChange={(e) => update("profession", e.target.value)}
+                  maxLength={PROFESSION_MAX}
+                  placeholder="Software Engineer"
+                  className={fieldStyle}
+                />
+              </Field>
+
+              <Field
+                label="Location"
+                htmlFor="location"
+                error={errors.location}
+                hint="City or country"
+              >
+                <Input
+                  id="location"
+                  value={form.location}
+                  onChange={(e) => update("location", e.target.value)}
+                  maxLength={LOCATION_MAX}
+                  placeholder="Delhi, India"
+                  className={fieldStyle}
+                />
+              </Field>
+            </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
                 label="GitHub"
                 htmlFor="githubUrl"
                 error={errors.githubUrl}
+                hint="Your profile only, not a repository or issue"
               >
                 <Input
                   id="githubUrl"
@@ -521,6 +555,7 @@ const EditProfile = ({ user }) => {
                 label="LinkedIn"
                 htmlFor="linkedinUrl"
                 error={errors.linkedinUrl}
+                hint="Your profile link (linkedin.com/in/...)"
               >
                 <Input
                   id="linkedinUrl"
@@ -532,7 +567,7 @@ const EditProfile = ({ user }) => {
               </Field>
             </div>
 
-            
+            {/* Skills */}
             <Field
               label="Skills"
               htmlFor="skills"
@@ -602,7 +637,7 @@ const EditProfile = ({ user }) => {
             </Field>
           </CardContent>
 
-          
+          {/* Bottom bar - Reset / Save */}
           <div className="sticky bottom-0 mt-4 flex flex-wrap items-center justify-end gap-3 rounded-b-3xl border-t border-base-content/15 bg-base-200/95 px-6 py-4 sm:px-8">
             <div className="mr-auto text-sm" aria-live="polite">
               {serverError && <span className="text-error">{serverError}</span>}
