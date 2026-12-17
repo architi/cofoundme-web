@@ -30,7 +30,7 @@ const Feature = ({ children }) => (
   </li>
 );
 
-// Orange button with dark text (better contrast than cream on orange)
+
 const planButton =
   "mt-[22px] h-11 w-full cursor-pointer rounded-full border border-base-content bg-primary font-display text-[15px] font-semibold text-primary-content shadow-[0_3px_0_#a85200] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none motion-reduce:transition-none";
 
@@ -72,6 +72,9 @@ const Premium = () => {
       <div className="mx-auto max-w-[900px]">
         {/* Heading + toggle */}
         <div className="flex flex-col items-center gap-5 text-center md:flex-row md:justify-center md:gap-6">
+          <h2 className="font-display shrink-0 whitespace-nowrap text-[15px] font-semibold uppercase leading-none tracking-widest text-base-content/70 md:text-[17px]">
+            (coming soon)
+          </h2>
           <h1 className="font-display text-[34px] font-extrabold uppercase leading-none tracking-tight md:text-[40px]">
             Choose a plan that’s right for you
           </h1>
