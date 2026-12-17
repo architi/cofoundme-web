@@ -60,7 +60,27 @@ html {
   background: var(--color-base-100);
 }
 
-@media (max-height: 660px) {
+/* A thin, quiet scrollbar for pop-ups and panels */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-base-content) 22%, transparent)
+    transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--color-base-content) 22%, transparent);
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+}
+
+@media (max-height: 700px) {
   .hide-short {
     display: none !important;
   }
