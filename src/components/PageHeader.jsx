@@ -1,3 +1,5 @@
+// Shared page heading: big title with a yellow marker and a small count pill.
+
 const PageHeader = ({ title, count, children }) => (
   <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div className="flex flex-wrap items-center gap-3">

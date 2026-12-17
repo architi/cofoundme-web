@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { fullNameOf, initialsOf, toneFor } from "@/utils/people";
 
-
+// A person's photo. If there is no photo, or it fails to load, it shows their
+// initials on a theme colour instead of a broken image.
 const PersonPhoto = ({
   user,
   className = "",

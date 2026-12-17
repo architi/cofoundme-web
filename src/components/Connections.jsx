@@ -23,7 +23,7 @@ const card =
 const btnBase =
   "inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-base-content px-4 text-sm font-bold transition-transform active:translate-y-px";
 
-// One connection 
+/* One connection */
 const ConnectionCard = ({ person, onOpen }) => {
   const { age, skills = [], building, about, connectedAt } = person;
 
@@ -107,7 +107,7 @@ const ConnectionCard = ({ person, onOpen }) => {
   );
 };
 
-//for loading state
+/* Placeholder while loading */
 const CardSkeleton = () => (
   <div
     className="overflow-hidden rounded-[22px] border border-base-content/10 bg-base-200"

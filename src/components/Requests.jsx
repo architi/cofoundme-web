@@ -19,7 +19,7 @@ const MAX_SKILLS = 3;
 const btn =
   "inline-flex min-h-11 min-w-[104px] flex-1 items-center justify-center gap-1.5 rounded-full border border-base-content px-4 text-sm font-bold transition-transform active:translate-y-px disabled:pointer-events-none disabled:opacity-50 sm:flex-none";
 
-
+/* One incoming request */
 const RequestRow = ({ request, row, onReview, onOpen }) => {
   const sender = request.fromUserId;
   const { age, skills = [], building, about } = sender;
@@ -80,7 +80,7 @@ const RequestRow = ({ request, row, onReview, onOpen }) => {
         </div>
       </div>
 
-      
+      {/* Actions, or the Merged! moment after accepting */}
       <div className="flex shrink-0 flex-col gap-2 sm:items-end">
         {row.status === "accepted" ? (
           <span className="rounded-full bg-primary px-6 py-2.5 text-center font-display text-sm font-extrabold text-primary-content">

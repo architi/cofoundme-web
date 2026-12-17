@@ -9,6 +9,7 @@ const items = [
   { to: "/profile", label: "Profile", Icon: User },
 ];
 
+// The main pages at the bottom of the screen on phones
 const BottomNav = () => {
   const pending = useSelector((state) => state.counts.requests);
 
