@@ -1,12 +1,25 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Heart, X } from "lucide-react";
 import PersonPhoto from "./PersonPhoto";
 import { COMMITMENTS, STAGES, fullNameOf, labelFor } from "@/utils/people";
 
 const MAX_SKILLS = 5;
 
+// One quick fact: a small label above, the value below.
+// Long values (like "Looking for") wrap onto two lines instead of being cut off.
+const Stat = ({ label, value }) => (
+  <div className="min-w-0 flex-1 px-3 text-center first:pl-0 last:pr-0">
+    <p className="text-xs text-base-content/60">{label}</p>
+    <p
+      title={typeof value === "string" ? value : undefined}
+      className="mt-0.5 line-clamp-2 break-words text-[15px] font-bold leading-tight"
+    >
+      {value}
+    </p>
+  </div>
+);
+
+// Profile card: photo, name and position on top, what they build, skills,
+// three quick facts, then Pass / Send request. The card is only as tall as
+// its content, so there are no empty gaps.
 const UserCard = ({
   user,
   onPass,
@@ -16,151 +29,104 @@ const UserCard = ({
 }) => {
   if (!user) return null;
 
-  const { _id, gender, age, about, building, stage, commitment, location } =
-    user;
+  const { _id, gender, age, about, building, stage, commitment } = user;
+  const { profession, location, bring, need } = user;
   const skills = user.skills ?? [];
 
   const maxSkills = compact ? 3 : MAX_SKILLS;
   const shownSkills = skills.slice(0, maxSkills);
   const hiddenCount = skills.length - shownSkills.length;
 
- 
-  const tags = [
-    labelFor(STAGES, stage),
-    labelFor(COMMITMENTS, commitment),
-    !compact && location ? location : null,
-  ].filter(Boolean);
-
+  // "Software Engineer • Delhi"
+  const subtitle =
+    [profession, location].filter(Boolean).join(" • ") ||
+    bring ||
+    gender ||
+    "Builder";
   const intro = building || about;
-  const meta = [gender, compact ? location : null].filter(Boolean).join(" · ");
 
   return (
-    <Card
-      className={`mx-auto w-full max-w-sm gap-0 overflow-hidden p-0 shadow-xl ${
+    <article
+      className={`mx-auto flex w-full max-w-md flex-col rounded-[28px] border border-base-content/10 bg-base-100 p-5 text-base-content shadow-xl ${
         compact ? "h-full" : ""
       }`}
     >
-      
-      <PersonPhoto
-        user={user}
-        className={compact ? "min-h-0 flex-1" : "aspect-[4/5] w-full"}
-        textClass="text-6xl"
-      >
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-neutral/85 via-neutral/30 to-transparent" />
-
-        <div
-          className={`absolute inset-x-0 bottom-0 text-neutral-content ${compact ? "p-4" : "p-5"}`}
-        >
-          <h2
-            className={`font-display font-extrabold leading-tight ${compact ? "text-xl" : "text-2xl"}`}
-          >
+      {/* Photo, name, position */}
+      <div className="flex items-center gap-3">
+        <PersonPhoto
+          user={user}
+          className="size-14 shrink-0 rounded-xl"
+          textClass="text-xl"
+        />
+        <div className="min-w-0">
+          <h2 className="truncate font-display text-lg font-extrabold leading-tight">
             {fullNameOf(user)}
-            {age != null && `, ${age}`}
+            {age != null && age !== "" ? `, ${age}` : ""}
           </h2>
-
-          {meta && (
-            <p className="mt-0.5 text-sm capitalize text-neutral-content/80">
-              {meta}
-            </p>
-          )}
-        </div>
-      </PersonPhoto>
-
-      
-      <CardContent
-        className={
-          compact
-            ? "shrink-0 space-y-2.5 px-4 pb-0 pt-3.5"
-            : "space-y-4 px-5 pb-0 pt-5"
-        }
-      >
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {building ? "Building" : "About"}
+          <p className="truncate text-sm capitalize text-base-content/65">
+            {subtitle}
           </p>
-          {intro ? (
-            <p
-              className={`mt-1 leading-relaxed ${
-                compact ? "line-clamp-2 text-sm" : "line-clamp-4 text-base"
-              }`}
-            >
-              {intro}
-            </p>
-          ) : (
-            <p
-              className={`mt-1 italic text-muted-foreground ${
-                compact ? "text-sm" : "text-base"
-              }`}
-            >
-              No bio yet.
-            </p>
-          )}
         </div>
+      </div>
 
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-content"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {shownSkills.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {shownSkills.map((skill) => (
-              <Badge
-                key={skill}
-                variant="secondary"
-                className="h-auto rounded-full px-2.5 py-0.5 text-xs font-semibold"
-              >
-                {skill}
-              </Badge>
-            ))}
-            {hiddenCount > 0 && (
-              <Badge
-                variant="outline"
-                className="h-auto rounded-full px-2.5 py-0.5 text-xs font-normal"
-              >
-                +{hiddenCount} more
-              </Badge>
-            )}
-          </div>
-        )}
-      </CardContent>
-
-      
-      {showActions && (
-        <CardFooter
-          className={`justify-center gap-3 ${
-            compact ? "shrink-0 px-4 pb-4 pt-3.5" : "px-5 pb-6 pt-6"
+      {/* What they build */}
+      {intro ? (
+        <p
+          className={`mt-4 leading-relaxed ${
+            compact ? "line-clamp-3 text-[15px]" : "line-clamp-5 text-base"
           }`}
         >
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onPass?.(_id)}
-            className="h-11 rounded-full border-base-content/40 px-5 text-sm"
-          >
-            <X className="size-5" />
-            Pass
-          </Button>
+          {intro}
+        </p>
+      ) : (
+        <p className="mt-4 italic text-base-content/60">No bio yet.</p>
+      )}
 
-          <Button
+      {shownSkills.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {shownSkills.map((skill) => (
+            <span
+              key={skill}
+              className="rounded-full bg-base-200 px-2.5 py-0.5 text-xs font-semibold"
+            >
+              {skill}
+            </span>
+          ))}
+          {hiddenCount > 0 && (
+            <span className="rounded-full border border-base-content/25 px-2.5 py-0.5 text-xs font-medium text-base-content/70">
+              +{hiddenCount} more
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Quick facts */}
+      <div className="mt-4 flex divide-x divide-base-content/15">
+        <Stat label="Stage" value={labelFor(STAGES, stage) ?? "—"} />
+        <Stat label="Time" value={labelFor(COMMITMENTS, commitment) ?? "—"} />
+        <Stat label="Looking for" value={need || "—"} />
+      </div>
+
+      {/* Actions */}
+      {showActions && (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => onPass?.(_id)}
+            className="h-12 rounded-xl bg-base-200 text-[15px] font-bold transition-colors hover:bg-base-300 active:translate-y-px"
+          >
+            Pass
+          </button>
+          <button
             type="button"
             onClick={() => onSend?.(_id)}
-            className="h-11 rounded-full px-5 text-sm font-bold shadow-[0_3px_0_#a85200]"
+            className="h-12 rounded-xl bg-primary text-[15px] font-bold text-primary-content shadow-[0_3px_0_#a85200] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none motion-reduce:transition-none"
           >
-            <Heart className="size-5 fill-current" />
             Send request
-          </Button>
-        </CardFooter>
+          </button>
+        </div>
       )}
-    </Card>
+    </article>
   );
 };
 
