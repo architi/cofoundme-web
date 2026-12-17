@@ -1,7 +1,10 @@
 import logo from "../assets/logo.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+// import { useState } from "react";
 import { Link } from "react-router-dom";
 import sample_photo from "../assets/sample_photo.jpg";
+import Footer from "./Footer";
 
 const Logo = () => (
   <Link
@@ -67,6 +70,19 @@ const Arrow = ({ color = "#1f2240" }) => (
 
 const Landing = () => {
   const [open, setOpen] = useState(false);
+  // Close the mobile menu on Escape key press, and prevent scrolling while open
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-base-100 font-sans text-[17px] leading-relaxed text-base-content">
@@ -122,7 +138,74 @@ const Landing = () => {
               />
             </svg>
           </button>
+
           {open && (
+            <div
+              className="fixed inset-0 z-50 md:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+            >
+              <button
+                type="button"
+                aria-label="Close menu"
+                className="absolute inset-0 bg-neutral/45"
+                onClick={() => setOpen(false)}
+              />
+              <div className="absolute right-0 top-0 flex h-full w-[78%] max-w-[320px] flex-col bg-base-100 p-5 shadow-2xl duration-200 animate-in slide-in-from-right">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-xl font-extrabold lowercase tracking-tight">
+                    cofoundme<span className="text-primary">.</span>
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    onClick={() => setOpen(false)}
+                    className="grid size-10 place-items-center rounded-xl hover:bg-base-200"
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
+                <nav className="mt-6 flex flex-col" aria-label="Menu">
+                  <a
+                    href="#how"
+                    onClick={() => setOpen(false)}
+                    className="rounded-xl px-3 py-3.5 text-lg font-medium hover:bg-base-200"
+                  >
+                    How it works
+                  </a>
+                  <Link
+                    to={ROUTES.premium}
+                    className="rounded-xl px-3 py-3.5 text-lg font-medium hover:bg-base-200"
+                  >
+                    Pricing
+                  </Link>
+                  <Link
+                    to={ROUTES.contact}
+                    className="rounded-xl px-3 py-3.5 text-lg font-medium hover:bg-base-200"
+                  >
+                    Contact
+                  </Link>
+                </nav>
+                <div className="mt-auto flex flex-col gap-3 pt-6">
+                  <Link
+                    to={ROUTES.login}
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-base-content/40 font-semibold"
+                  >
+                    Log in
+                  </Link>
+                  <Link
+                    to={ROUTES.signup}
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary font-semibold text-primary-content shadow-[0_3px_0_#a85200]"
+                  >
+                    Join free
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* {open && (
             <div className="absolute inset-x-0 top-[70px] z-20 flex flex-col gap-1 rounded-2xl bg-white p-3 shadow-lg md:hidden">
               {[
                 ["#how", "How it works", true],
@@ -150,7 +233,7 @@ const Landing = () => {
                 ),
               )}
             </div>
-          )}
+          )} */}
         </nav>
 
         {/* Hero */}
@@ -378,9 +461,12 @@ const Landing = () => {
       {/* Closing call to action */}
       <section className={FOUNDER_NOTE ? "" : "pt-16 md:pt-24"}>
         <div className="mx-6 mb-16 rounded-[40px] bg-accent px-6 py-[72px] text-center md:mb-24">
-          <h2 className="mx-auto mb-[26px] max-w-[700px] font-display text-[clamp(34px,5vw,58px)] font-extrabold leading-[1.02] tracking-tight">
+          <h2 className="mx-auto mb-3 max-w-[700px] font-display text-[clamp(34px,5vw,58px)] font-extrabold leading-[1.02] tracking-tight">
             Your co-founder is out there. Go find them.
           </h2>
+          <p className="mx-auto mb-7 font-hand text-[26px] leading-none sm:text-[30px]">
+            start with a pull request. end up co-founders.
+          </p>
           <Link
             to={ROUTES.signup}
             className={`inline-flex items-center gap-2 rounded-full bg-neutral px-6 py-3.5 text-[15px] font-semibold text-neutral-content shadow-[0_4px_0_#000] ${lift}`}
@@ -390,7 +476,8 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Footer */}
+      <Footer />
+      {/* Footer
       <footer className="pb-9 pt-4">
         <div className="mx-auto max-w-[1120px] px-6">
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -440,7 +527,7 @@ const Landing = () => {
             © CoFoundMe. Made in India.
           </div>
         </div>
-      </footer>
+      </footer> */}
     </div>
   );
 };
