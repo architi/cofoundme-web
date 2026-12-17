@@ -42,6 +42,7 @@ const Body = () => {
     }
   };
 
+  // Numbers for the navigation badges. Refreshed whenever the page changes.
   const userId = userData?._id;
   useEffect(() => {
     if (!userId) return;
@@ -53,6 +54,7 @@ const Body = () => {
 
   useEffect(() => {
     fetchUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -66,7 +68,9 @@ const Body = () => {
       <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
-      <Footer />
+      <div className={userData ? "hidden md:block" : ""}>
+        <Footer />
+      </div>
       {userData && <BottomNav />}
     </div>
   );
