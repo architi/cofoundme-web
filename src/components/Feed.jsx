@@ -19,12 +19,11 @@ import {
 import UserCard from "./UserCard";
 
 const STACK_SPRING = { type: "spring", stiffness: 380, damping: 32 };
-const SWIPE_DISTANCE = 110; // px you must drag before it counts as a swipe
-const SWIPE_VELOCITY = 500; // or a quick flick faster than this
-const FLING_X = 520; // how far the card flies off screen
-const VISIBLE = 3; // cards drawn in the deck
+const SWIPE_DISTANCE = 110;
+const SWIPE_VELOCITY = 500;
+const FLING_X = 520;
+const VISIBLE = 3;
 
-/* One card in the deck. Only the top card (index 0) can be dragged. */
 const SwipeCard = ({ user, index, total, onDecide }) => {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-160, 160], [-10, 10]);
@@ -226,7 +225,7 @@ const Feed = () => {
           </p>
 
           {/* The deck: its size is what controls how big the card is */}
-          <div className="relative mx-auto w-[min(420px,calc(100vw-3rem))]">
+          <div className="relative mx-auto w-full max-w-[420px]">
             {visible.map((user, index) => (
               <SwipeCard
                 key={user._id}
