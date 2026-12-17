@@ -13,17 +13,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox";
 import { Textarea } from "@/components/ui/textarea";
 
 import UserCard from "./UserCard";
-import { COMMITMENTS, STAGES } from "@/utils/people";
+import { COMMITMENTS, GENDERS, STAGES } from "@/utils/people";
 import {
   canonicalGithub,
   canonicalLinkedin,
@@ -39,8 +39,13 @@ const BRING_MAX = 150;
 const LOCATION_MAX = 60;
 const PROFESSION_MAX = 60;
 
-const fieldStyle =
-  "h-12 rounded-lg border-base-content/20 bg-base-100  text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30";
+// One background for every field. The dark: copy is needed because Input and
+// Textarea ship with dark:bg-input/30, which would otherwise win in OS dark mode.
+const fieldBg = "bg-base-content/[0.045] dark:bg-base-content/[0.045]";
+
+const fieldStyle = `h-12 rounded-lg border-base-content/20 ${fieldBg} text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30`;
+
+const textareaStyle = `rounded-lg border-base-content/20 ${fieldBg} text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30`;
 
 // Turns the user data into the shape the form edits
 const toForm = (u) => ({
@@ -110,6 +115,29 @@ const validate = (f) => {
 
   return errors;
 };
+
+const ChoiceCombobox = ({ id, options, value, onChange, placeholder }) => (
+  <Combobox
+    items={options}
+    value={options.find((o) => o.value === value) ?? null}
+    onValueChange={(option) => onChange(option?.value ?? "")}
+    itemToStringLabel={(option) => option.label}
+    isItemEqualToValue={(a, b) => a.value === b.value}
+    openOnInputClick
+  >
+    <ComboboxInput id={id} placeholder={placeholder} className={fieldStyle} />
+    <ComboboxContent>
+      <ComboboxEmpty>No match</ComboboxEmpty>
+      <ComboboxList>
+        {(option) => (
+          <ComboboxItem key={option.value} value={option}>
+            {option.label}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+);
 
 const Field = ({ label, htmlFor, hint, error, children, className = "" }) => (
   <div className={`space-y-2 ${className}`}>
@@ -363,50 +391,29 @@ const EditProfile = ({ user }) => {
                 onChange={(e) => update("building", e.target.value)}
                 placeholder="One or two lines: what it is and who it’s for"
                 rows={3}
-                className="min-h-24 rounded-lg border-base-content/20 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+                className={`min-h-24 ${textareaStyle}`}
               />
             </Field>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Stage" htmlFor="stage">
-                <Select
+                <ChoiceCombobox
+                  id="stage"
+                  options={STAGES}
                   value={form.stage}
-                  items={STAGES}
-                  onValueChange={(v) => update("stage", v)}
-                >
-                  <SelectTrigger id="stage" className={fieldStyle + " w-full"}>
-                    <SelectValue placeholder="Where is it at?" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {STAGES.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  onChange={(v) => update("stage", v)}
+                  placeholder="Where is it at?"
+                />
               </Field>
 
               <Field label="Time you can give" htmlFor="commitment">
-                <Select
+                <ChoiceCombobox
+                  id="commitment"
+                  options={COMMITMENTS}
                   value={form.commitment}
-                  items={COMMITMENTS}
-                  onValueChange={(v) => update("commitment", v)}
-                >
-                  <SelectTrigger
-                    id="commitment"
-                    className={fieldStyle + " w-full"}
-                  >
-                    <SelectValue placeholder="Select" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {COMMITMENTS.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  onChange={(v) => update("commitment", v)}
+                  placeholder="Select"
+                />
               </Field>
             </div>
 
@@ -455,7 +462,7 @@ const EditProfile = ({ user }) => {
                 onChange={(e) => update("about", e.target.value)}
                 placeholder="Tell developers what you are building and who you want to build it with"
                 rows={4}
-                className="min-h-28 rounded-lg border-base-content/20 bg-base-100 text-base-content placeholder:text-base-content/50 focus-visible:border-primary focus-visible:ring-primary/30"
+                className={`min-h-28 ${textareaStyle}`}
               />
             </Field>
 
@@ -484,22 +491,16 @@ const EditProfile = ({ user }) => {
 
               {/* Gender */}
               <Field label="Gender" htmlFor="gender">
-                <Select
+                <ChoiceCombobox
+                  id="gender"
+                  options={GENDERS}
                   value={form.gender}
-                  onValueChange={(v) => update("gender", v)}
-                >
-                  <SelectTrigger id="gender" className={fieldStyle + " w-full"}>
-                    <SelectValue placeholder="Select gender" />
-                  </SelectTrigger>
-
-                  <SelectContent>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
-                    <SelectItem value="others">Others</SelectItem>
-                  </SelectContent>
-                </Select>
+                  onChange={(v) => update("gender", v)}
+                  placeholder="Select gender"
+                />
               </Field>
             </div>
+
             {/* Position, location, links */}
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
