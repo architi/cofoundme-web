@@ -1,3 +1,4 @@
+import logo from "../assets/logo.png";
 import { useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
@@ -235,22 +236,29 @@ const Login = () => {
     <div className="flex h-dvh flex-col overflow-hidden bg-base-100 text-base-content">
       <header className="flex shrink-0 items-center px-6 py-4 md:px-10">
         <Link
-          to="/"
-          className="font-display text-[26px] font-extrabold lowercase leading-none tracking-tight"
-        >
-          cofoundme<span className="text-primary">.</span>
+            to="/"
+            className="flex items-center gap-2 font-display text-2xl font-extrabold lowercase leading-none tracking-tight sm:text-[26px]"
+          >
+            <img src={logo} alt="" className="h-10 w-10 rounded-full object-cover" />
+            <span>
+              cofoundme<span className="text-primary">.</span>
+            </span>
         </Link>
       </header>
 
       {/* Only scrolls as a safety net (tiny screens, keyboard open) */}
       <main className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto grid min-h-full max-w-5xl items-center gap-8 px-6 pb-6 md:grid-cols-2 md:gap-14">
+        <div className="mx-auto grid min-h-full max-w-5xl items-center gap-8 px-6 pb-6 md:grid-cols-2 md:gap-14 content-center">
           {/* Left: the pitch */}
-          <section className="text-center md:text-left">
-            <h1 className="mx-auto mb-3 max-w-[11em] font-display text-3xl font-extrabold leading-[1.04] tracking-tight md:mx-0 md:text-5xl">
-              Your next co-founder is one swipe away.
+          <section className="text-left">
+            <h1 className="mb-3 max-w-[12em] text-balance font-display text-3xl font-extrabold leading-[1.04] tracking-tight md:text-4xl lg:text-[44px]">
+              Start with a pull request. End up{" "}
+              <span className="whitespace-nowrap">co-founders.</span>
             </h1>
-            <p className="hide-short mx-auto mb-6 hidden max-w-md text-lg opacity-75 md:mx-0 md:block">
+            <p
+              className="hide-short mx-auto mb-6 hidden max-
+            w-md text-lg opacity-75 md:mx-0 md:block"
+            >
               Match with developers by stack, side project and what you want to
               build next.
             </p>
