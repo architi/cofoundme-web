@@ -20,6 +20,7 @@ const NavBar = () => {
     try {
       await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
 
+      // clear the redux store and go back to the landing page
       dispatch(removeUser());
       dispatch(removeFeed());
       dispatch(removeConnections());
@@ -83,6 +84,7 @@ const NavBar = () => {
           </nav>
         )}
 
+        {/* Logged out (for example on the policy pages) */}
         {!user && (
           <div className="flex items-center gap-2">
             <Link to="/login" className="btn btn-ghost btn-sm rounded-full">
@@ -126,6 +128,8 @@ const NavBar = () => {
                 tabIndex={-1}
                 className="menu menu-sm dropdown-content z-20 mt-3 w-52 rounded-box border border-base-content/10 bg-base-100 p-2 shadow-xl"
               >
+                {/* Legal links: phones have no footer, so they live here */}
+
                 <li>
                   <Link to="/profile" className="justify-between">
                     Profile
@@ -137,6 +141,22 @@ const NavBar = () => {
                 </li>
                 <li>
                   <a onClick={handleLogout}>Logout</a>
+                </li>
+                <li className="menu-title mt-1 md:hidden">More</li>
+                <li className="md:hidden">
+                  <Link to="/about">About us</Link>
+                </li>
+                <li className="md:hidden">
+                  <Link to="/contact">Contact us</Link>
+                </li>
+                <li className="md:hidden">
+                  <Link to="/terms">Terms and conditions</Link>
+                </li>
+                <li className="md:hidden">
+                  <Link to="/privacy">Privacy policy</Link>
+                </li>
+                <li className="md:hidden">
+                  <Link to="/refund-policy">Cancellation and refunds</Link>
                 </li>
               </ul>
             </div>
