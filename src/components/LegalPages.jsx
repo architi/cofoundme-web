@@ -36,9 +36,9 @@ export function About() {
       </p>
       <h2>What you can do here</h2>
       <ul>
-        <li> Build a profile that shows your skills, idea and stage.</li>
-        <li> Search for people and send connection requests.</li>
-        <li> Message people you connect with, with a premium plan.</li>
+        <li>Build a profile that shows your skills, idea and stage.</li>
+        <li>Search for people and send connection requests.</li>
+        <li>Message people you connect with, with a premium plan.</li>
       </ul>
       <h2>Who runs it</h2>
       <p>
@@ -90,9 +90,9 @@ export function Terms() {
 
       <h2>1. Your account</h2>
       <ul>
-        <li> You must be at least 18 years old.</li>
+        <li>You must be at least 18 years old.</li>
         <li>
-           Give accurate information and keep your login details private.
+          Give accurate information and keep your login details private.
         </li>
         <li>You are responsible for activity under your account.</li>
       </ul>
@@ -107,7 +107,7 @@ export function Terms() {
       <h2>3. Plans and payments</h2>
       <ul>
         <li>
-           Platinum includes a {SITE.trialDays}-day free trial, then renews
+          Platinum includes a {SITE.trialDays}-day free trial, then renews
           at the price shown on the <Link to="/premium">plans page</Link>.
         </li>
         <li>Diamond is billed at the price shown on the plans page.</li>
@@ -129,7 +129,7 @@ export function Terms() {
       <h2>4. Acceptable use</h2>
       <p>You agree not to:</p>
       <ul>
-        <li> Harass, spam or mislead other users.</li>
+        <li>Harass, spam or mislead other users.</li>
         <li>
           Post false profiles, illegal content or content you do not own.
         </li>
@@ -182,7 +182,7 @@ export function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li>
-        Account details: name, email address, password (stored hashed).
+          Account details: name, email address, password (stored hashed).
         </li>
         <li>Profile content you add: skills, idea, links, photo.</li>
         <li>Messages and connection requests you send on the platform.</li>
@@ -198,13 +198,13 @@ export function Privacy() {
 
       <h2>Why we use it</h2>
       <ul>
-        <li> To run your account and show your profile to other users.</li>
+        <li>To run your account and show your profile to other users.</li>
         <li>
           To deliver messages and send emails about your account, such as
           sign-up confirmation and receipts.
         </li>
-        <li> To process subscriptions and prevent fraud.</li>
-        <li> To fix bugs and improve the product.</li>
+        <li>To process subscriptions and prevent fraud.</li>
+        <li>To fix bugs and improve the product.</li>
       </ul>
 
       <h2>Who we share it with</h2>
