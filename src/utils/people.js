@@ -5,6 +5,12 @@ export const STAGES = [
   { value: "revenue", label: "Making revenue" },
 ];
 
+export const GENDERS = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "others", label: "Others" },
+];
+
 export const COMMITMENTS = [
   { value: "full-time", label: "Full-time" },
   { value: "part-time", label: "Part-time" },
